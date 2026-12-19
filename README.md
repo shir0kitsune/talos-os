@@ -3,7 +3,7 @@
 > Фан-проект. Не связан с Hypergryph / Gryphline. Логотип, иконки, звуки и обои созданы с нуля,
 > ресурсов игры в проекте нет.
 
-## Сборка (на Arch Linux)
+## Сборка установочного ISO-образа (нужен Arch Linux)
 
 ```bash
 git clone https://github.com/Kitsune2024/talos-os.git
