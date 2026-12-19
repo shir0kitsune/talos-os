@@ -40,8 +40,6 @@ pkg-calamares/  talos-calamares-config (settings, modules, брендинг, pos
 
 ## Сборка отдельного пакета с темами, обоями и плазмоидами для уже рабочей Arch-based системы с KDE Plasma (точно работает на чистом Arch Linux)
 
-Для talos-os-branding:
-
 ```bash
 git clone https://github.com/Kitsune2024/talos-os.git
 cd talos-os/pkg
