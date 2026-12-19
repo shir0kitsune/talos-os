@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "talosinstall"
+interface:  "python"
+script:     "main.py"

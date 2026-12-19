@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GPU Drivers
+GenericName=NVIDIA / AMD / Intel
+Comment=Detect the graphics card and install the right driver (nvidia-open, Mesa/RADV)
+Exec=konsole --hold -e talos-gpu
+Icon=applications-system
+Categories=System;Settings;

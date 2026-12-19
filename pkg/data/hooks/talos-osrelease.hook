@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = filesystem
+
+[Action]
+Description = Re-applying Talos OS os-release branding...
+When = PostTransaction
+Exec = /usr/bin/talos-apply-osrelease

@@ -1,0 +1,11 @@
+# Установщик и пакеты из AUR (собираются build.sh; без них — ./build.sh --no-aur)
+calamares
+reflector-simple
+talos-os-branding
+talos-calamares-config
+# AUR-помощник для установленной системы (talos-apps ставит им то, чего нет в репозиториях и Chaotic-AUR)
+paru-bin
+# графический менеджер пакетов (AUR: octopi-git; его AUR-зависимости build.sh собирает сам)
+octopi-git
+qt-sudo
+alpm_octopi_utils-git

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Applications
+Name[ru]=Приложения Talos
+GenericName=Software picker
+GenericName[ru]=Выбор программ
+Comment=Pick popular applications by category and install them
+Comment[ru]=Популярные программы по категориям: отметьте нужные и установите
+Exec=talos-apps
+Icon=system-software-install
+Categories=System;Settings;PackageManager;
+Keywords=install;software;apps;aur;программы;установка;

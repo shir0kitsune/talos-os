@@ -1,0 +1,29 @@
+#!/bin/bash
+# talos-chaotic [ROOT] — подключает репозиторий Chaotic-AUR (готовые сборки популярных пакетов AUR).
+#   ROOT — корень системы (по умолчанию /; установщик передаёт ${ROOT}). Идемпотентно, нужна сеть.
+#   Порядок — по инструкции проекта: ключ → chaotic-keyring + chaotic-mirrorlist → [chaotic-aur] в конец pacman.conf.
+R=${1:-/}
+KEY=3056513887B78AEB
+CDN=https://cdn-mirror.chaotic.cx/chaotic-aur
+say() { echo "[talos-chaotic] $*"; }
+[[ $EUID -eq 0 ]] || exec sudo "$0" "$@"
+run() { if [[ $R == / ]]; then "$@"; else arch-chroot "$R" "$@"; fi; }
+CONF="${R%/}/etc/pacman.conf"
+
+if grep -q '^\[chaotic-aur\]' "$CONF"; then say "уже подключён"; exit 0; fi
+
+say "импорт ключа $KEY"
+ok=0
+for ks in keyserver.ubuntu.com hkps://keys.openpgp.org; do
+  run pacman-key --recv-key "$KEY" --keyserver "$ks" && { ok=1; break; }
+done
+(( ok )) || { say "ОШИБКА: ключ не получен (нет сети или keyserver недоступен)"; exit 1; }
+run pacman-key --lsign-key "$KEY" || { say "ОШИБКА: не удалось подписать ключ"; exit 1; }
+
+say "chaotic-keyring и chaotic-mirrorlist"
+run pacman -U --noconfirm --needed "$CDN/chaotic-keyring.pkg.tar.zst" "$CDN/chaotic-mirrorlist.pkg.tar.zst" \
+  || { say "ОШИБКА: не удалось установить chaotic-keyring/chaotic-mirrorlist"; exit 1; }
+
+printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' >> "$CONF"
+run pacman -Sy --noconfirm >/dev/null || say "WARN: не удалось обновить базы пакетов"
+say "готово"

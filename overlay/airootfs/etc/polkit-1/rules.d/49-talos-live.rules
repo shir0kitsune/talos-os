@@ -1,0 +1,4 @@
+// live-сессия: liveuser может запускать установщик без пароля
+polkit.addRule(function (action, subject) {
+    if (subject.user == "liveuser") { return polkit.Result.YES; }
+});

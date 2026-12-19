@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Talos OS" } ],
+        "Category": "Environment and Weather",
+        "Description": "Weather forecast in the Talos OS HUD style (MET Norway, location by IP or set manually)",
+        "Description[ru]": "Прогноз погоды в HUD-стиле Talos OS (MET Norway, местоположение по IP или вручную)",
+        "FormFactors": [ "desktop", "panel" ],
+        "Icon": "weather-few-clouds",
+        "Id": "org.talos.weather",
+        "License": "GPL-3.0-or-later",
+        "Name": "Talos Weather",
+        "Name[ru]": "Погода Talos",
+        "Version": "0.2.5"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

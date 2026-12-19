@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/Theme",
+  "KPlugin": {
+    "Authors": [{ "Name": "Talos OS" }],
+    "Description": "Cut-corner industrial Plasma theme inspired by Endfield",
+    "Id": "talos-endfield",
+    "License": "GPL-3.0+",
+    "Name": "Endfield Industries (Day)",
+    "Version": "0.2"
+  },
+  "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Preview Login Screen
+Comment=Show the Talos login screen (Plasma Login Manager) in test mode
+Exec=talos-preview-login
+Icon=system-lock-screen
+Categories=System;Settings;

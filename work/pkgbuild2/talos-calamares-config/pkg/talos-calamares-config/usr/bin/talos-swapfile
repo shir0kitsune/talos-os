@@ -1,0 +1,45 @@
+#!/bin/bash
+# talos-swapfile <ROOT> — пересоздаёт файл подкачки установленной системы по объёму ОЗУ.
+# Calamares (модуль fstab) при выборе «файл подкачки» всегда создаёт файл 512 МиБ, независимо от памяти.
+# Размер — по тем же правилам, что Calamares использует для раздела «с гибернацией» (suspend):
+#   ОЗУ ≤ 4 ГиБ → 2 × ОЗУ;  4–8 ГиБ → 8 ГиБ;  больше 8 ГиБ → равен ОЗУ
+# (не меньше ОЗУ — значит, хватит и для гибернации), но не больше 25 % свободного места и не меньше 512 МиБ.
+# Разделы подкачки не трогает: их размер Calamares и так считает по ОЗУ.
+set -u
+R=${1:?usage: talos-swapfile ROOT}; R=${R%/}
+FSTAB=$R/etc/fstab
+say() { echo "[talos-swapfile] $*"; }
+[[ -f $FSTAB ]] || { say "нет $FSTAB — пропуск"; exit 0; }
+
+# файл подкачки из fstab: первое поле — путь (не UUID=/LABEL=/устройство), тип — swap
+SW=$(awk '!/^[[:space:]]*#/ && $3 == "swap" && $1 ~ /^\// && $1 !~ /^\/dev\// {print $1; exit}' "$FSTAB")
+[[ -n $SW ]] || { say "файла подкачки нет — пропуск"; exit 0; }
+F=$R$SW
+
+ram_mib=$(( $(awk '/^MemTotal:/ {print $2}' /proc/meminfo) / 1024 ))
+gib=1024
+if   (( ram_mib <= 4 * gib )); then size=$(( 2 * ram_mib ))
+elif (( ram_mib <= 8 * gib )); then size=$(( 8 * gib ))
+else size=$ram_mib; fi
+dir=$(dirname "$F")
+free_mib=$(df -Pm "$dir" | awk 'NR==2 {print $4}')
+cur_mib=0; [[ -f $F ]] && cur_mib=$(( $(stat -c %s "$F") / 1048576 ))
+cap=$(( (free_mib + cur_mib) / 4 ))
+(( size > cap )) && { say "ограничено 25 % свободного места: ${cap} МиБ"; size=$cap; }
+(( size < 512 )) && size=512
+say "ОЗУ ${ram_mib} МиБ → файл подкачки ${size} МиБ ($SW)"
+(( cur_mib == size )) && { say "размер уже подходящий"; exit 0; }
+
+rm -f "$F"
+fstype=$(findmnt -n -o FSTYPE --target "$dir")
+if [[ $fstype == btrfs ]]; then
+  # btrfs: файл без CoW и сжатия, непрерывный — это делает сам btrfs-progs
+  btrfs filesystem mkswapfile --size "${size}m" --uuid clear "$F" >/dev/null \
+    || { say "ОШИБКА: btrfs mkswapfile не удался"; exit 1; }
+else
+  fallocate -l "${size}M" "$F" 2>/dev/null || dd if=/dev/zero of="$F" bs=1M count="$size" status=none \
+    || { say "ОШИБКА: не удалось создать файл"; exit 1; }
+  chmod 600 "$F"
+  mkswap "$F" >/dev/null || { say "ОШИБКА: mkswap не удался"; exit 1; }
+fi
+say "готово"

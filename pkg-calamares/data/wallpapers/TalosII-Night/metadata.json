@@ -1,0 +1,9 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Talos OS" }],
+    "Id": "TalosII-Night",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Talos-II Night Shift"
+  },
+  "KPackageStructure": "Wallpaper/Images"
+}

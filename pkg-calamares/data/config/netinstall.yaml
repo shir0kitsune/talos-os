@@ -1,0 +1,253 @@
+# СГЕНЕРИРОВАНО tools/gen_apps.py из pkg/data/share/talos/apps.json — правьте каталог, а не этот файл.
+# Пакеты ставит модуль talosapps (talos-apps-install): дополнительные пакеты, Chaotic-AUR, службы и группы
+# берутся из каталога; недоступное без сети или вне репозиториев ставится через paru при первом входе.
+- name: "Основное"
+  description: "Кодеки, архивы, шрифты, проверка орфографии — рекомендуется всем"
+  selected: true
+  expanded: true
+  critical: false
+  packages:
+    - name: gst-libav
+      description: "Кодеки GStreamer — видео и аудио во всех KDE-приложениях"
+    - name: vlc
+      description: "VLC — плеер, который открывает всё"
+    - name: 7zip
+      description: "7-Zip — 7z/zip/rar в Ark и терминале"
+    - name: ttf-ms-fonts
+      description: "Шрифты Microsoft — Times New Roman, Arial и др. для документов  [AUR]"
+    - name: hunspell-ru
+      description: "Орфография RU/EN — проверка правописания в офисе и браузере"
+    - name: flatpak
+      description: "Flatpak — приложения из Flathub (видны в Discover)"
+- name: "Браузеры"
+  description: "Firefox уже установлен"
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: chromium
+      description: "Chromium — открытая основа Chrome"
+    - name: google-chrome
+      description: "Google Chrome — браузер Google  [AUR]"
+    - name: brave-bin
+      description: "Brave — Chromium с блокировкой рекламы  [AUR]"
+    - name: vivaldi
+      description: "Vivaldi — гибко настраиваемый браузер"
+    - name: yandex-browser
+      description: "Яндекс Браузер — браузер Яндекса  [AUR]"
+    - name: zen-browser-bin
+      description: "Zen Browser — Firefox с вертикальными вкладками  [AUR]"
+    - name: librewolf-bin
+      description: "LibreWolf — Firefox с упором на приватность  [AUR]"
+    - name: torbrowser-launcher
+      description: "Tor Browser — анонимный браузер"
+- name: "Общение"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: telegram-desktop
+      description: "Telegram — мессенджер"
+    - name: discord
+      description: "Discord — голосовые и текстовые чаты"
+    - name: vesktop-bin
+      description: "Vesktop — Discord с демонстрацией экрана со звуком на Wayland  [AUR]"
+    - name: thunderbird
+      description: "Thunderbird — почта и календарь"
+    - name: signal-desktop
+      description: "Signal — защищённый мессенджер"
+    - name: element-desktop
+      description: "Element — клиент Matrix"
+    - name: zoom
+      description: "Zoom — видеоконференции  [AUR]"
+    - name: slack-desktop
+      description: "Slack — рабочий чат  [AUR]"
+- name: "Офис и учёба"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: libreoffice-fresh
+      description: "LibreOffice — документы, таблицы, презентации"
+    - name: onlyoffice-bin
+      description: "ONLYOFFICE — офис с лучшей совместимостью с MS Office  [AUR]"
+    - name: obsidian
+      description: "Obsidian — заметки в Markdown"
+    - name: calibre
+      description: "Calibre — библиотека и конвертер электронных книг"
+    - name: xournalpp
+      description: "Xournal++ — рукописные заметки и пометки в PDF"
+    - name: anki-bin
+      description: "Anki — карточки для запоминания  [AUR]"
+- name: "Мультимедиа"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: mpv
+      description: "mpv — лёгкий плеер для видео"
+    - name: haruna
+      description: "Haruna — видеоплеер KDE на основе mpv"
+    - name: elisa
+      description: "Elisa — музыкальный плеер KDE"
+    - name: strawberry
+      description: "Strawberry — плеер для большой музыкальной коллекции"
+    - name: spotify-launcher
+      description: "Spotify — музыкальный сервис"
+    - name: qbittorrent
+      description: "qBittorrent — торрент-клиент"
+    - name: yt-dlp
+      description: "yt-dlp — загрузка видео с YouTube и других сайтов"
+- name: "Графика и фото"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: krita
+      description: "Krita — цифровая живопись"
+    - name: gimp
+      description: "GIMP — редактор растровой графики"
+    - name: inkscape
+      description: "Inkscape — векторная графика"
+    - name: darktable
+      description: "darktable — обработка RAW-фотографий"
+    - name: kolourpaint
+      description: "KolourPaint — простое рисование, как Paint"
+    - name: blender
+      description: "Blender — 3D-моделирование и анимация"
+- name: "Видео, звук и стриминг"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: obs-studio
+      description: "OBS Studio — запись экрана и стриминг"
+    - name: kdenlive
+      description: "Kdenlive — видеоредактор KDE"
+    - name: shotcut
+      description: "Shotcut — простой видеоредактор"
+    - name: handbrake
+      description: "HandBrake — конвертер видео"
+    - name: audacity
+      description: "Audacity — редактор звука"
+- name: "Игры"
+  description: "multilib включается автоматически"
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: steam
+      description: "Steam — магазин и запуск игр (Proton)"
+    - name: lutris
+      description: "Lutris — игры из разных магазинов и Wine"
+    - name: heroic-games-launcher-bin
+      description: "Heroic — Epic Games, GOG, Amazon Games  [AUR]"
+    - name: portproton
+      description: "PortProton — запуск Windows-игр в пару кликов  [AUR]"
+    - name: bottles
+      description: "Bottles — Windows-программы в изолированных «бутылках»  [AUR]"
+    - name: protonup-qt
+      description: "ProtonUp-Qt — установка Proton-GE и Wine-GE  [AUR]"
+    - name: prismlauncher
+      description: "Prism Launcher — Minecraft со сборками модов"
+    - name: gamemode
+      description: "GameMode — режим производительности для игр"
+    - name: mangohud
+      description: "MangoHud — FPS и загрузка в игре"
+    - name: gamescope
+      description: "Gamescope — композитор для игр (масштабирование, HDR)"
+- name: "Разработка"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: visual-studio-code-bin
+      description: "Visual Studio Code — редактор Microsoft с магазином расширений  [AUR]"
+    - name: code
+      description: "Code - OSS — открытая сборка VS Code"
+    - name: vscodium-bin
+      description: "VSCodium — VS Code без телеметрии  [AUR]"
+    - name: zed
+      description: "Zed — быстрый редактор кода"
+    - name: jetbrains-toolbox
+      description: "JetBrains Toolbox — установка IntelliJ IDEA, PyCharm и др.  [AUR]"
+    - name: android-studio
+      description: "Android Studio — разработка под Android  [AUR]"
+    - name: neovim
+      description: "Neovim — редактор в терминале"
+    - name: github-cli
+      description: "GitHub CLI — команда gh"
+    - name: docker
+      description: "Docker — контейнеры (+ compose, buildx)"
+    - name: podman
+      description: "Podman — контейнеры без демона"
+    - name: nodejs
+      description: "Node.js — JavaScript вне браузера"
+    - name: python-pip
+      description: "Python: pip — менеджер пакетов Python"
+    - name: rustup
+      description: "Rust — установщик тулчейна Rust"
+    - name: go
+      description: "Go — язык Go"
+    - name: jdk-openjdk
+      description: "Java (OpenJDK) — JDK последней версии"
+    - name: cmake
+      description: "C/C++ — CMake, Clang, GDB, Ninja"
+    - name: dbeaver
+      description: "DBeaver — клиент баз данных"
+    - name: postman-bin
+      description: "Postman — тестирование API  [AUR]"
+- name: "Виртуализация"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: virt-manager
+      description: "virt-manager — виртуальные машины QEMU/KVM"
+    - name: virtualbox
+      description: "VirtualBox — виртуальные машины Oracle"
+    - name: distrobox
+      description: "Distrobox — другие дистрибутивы в контейнере"
+- name: "Система и безопасность"
+  description: ""
+  selected: false
+  expanded: false
+  critical: false
+  packages:
+    - name: timeshift
+      description: "Timeshift — снимки системы и откат"
+    - name: gparted
+      description: "GParted — разметка дисков"
+    - name: btop
+      description: "btop — монитор ресурсов в терминале"
+    - name: filelight
+      description: "Filelight — чем занят диск"
+    - name: kcalc
+      description: "KCalc — калькулятор"
+    - name: kdeconnect
+      description: "KDE Connect — связь с телефоном"
+    - name: syncthing
+      description: "Syncthing — синхронизация папок между устройствами"
+    - name: keepassxc
+      description: "KeePassXC — менеджер паролей (офлайн)"
+    - name: bitwarden
+      description: "Bitwarden — менеджер паролей (облачный)"
+    - name: ufw
+      description: "UFW — простой файрвол"
+    - name: bleachbit
+      description: "BleachBit — очистка мусора"
+    - name: ventoy-bin
+      description: "Ventoy — загрузочная флешка для многих ISO  [AUR]"
+    - name: wireshark-qt
+      description: "Wireshark — анализ сетевого трафика"
+    - name: tmux
+      description: "tmux — терминальный мультиплексор"
+    - name: rsync
+      description: "rsync — копирование и синхронизация файлов"

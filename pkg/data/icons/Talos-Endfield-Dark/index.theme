@@ -1,0 +1,50 @@
+[Icon Theme]
+Name=Talos Endfield Dark
+Comment=Outlined industrial icons with a signal-yellow accent
+Inherits=breeze-dark,breeze,hicolor
+# значки Breeze перекрашиваются под фон (вход, выход, блокировка) только при FollowsColorScheme=true
+FollowsColorScheme=true
+Directories=apps/scalable,categories/scalable,places/scalable,devices/scalable,mimetypes/scalable,status/22
+
+[apps/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[categories/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Applications
+
+[places/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Places
+
+[devices/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=Devices
+
+[mimetypes/scalable]
+Size=64
+MinSize=8
+MaxSize=512
+Type=Scalable
+Context=MimeTypes
+
+[status/22]
+Size=22
+MinSize=16
+MaxSize=256
+Type=Scalable
+Context=Status
+

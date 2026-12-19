@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""talos-fix-fstab <ROOT> — выполняется Calamares (shellprocess, на хосте) сразу после модуля fstab.
+
+Пересобирает btrfs-записи /etc/fstab по РЕАЛЬНО смонтированным подтомам целевой системы (findmnt),
+а не по внутренним данным модуля: один UUID файловой системы, subvol=<путь> для каждого подтома,
+без subvolid (ломается при откате снимков), fs_passno=0, разумные опции. Остальные строки (EFI, swap-файл,
+tmpfs, комментарии) сохраняются как есть. Дополнительно дописывает РАЗДЕЛЫ подкачки: модуль fstab Calamares
+их нередко пропускает, поэтому swap-разделы ищутся на дисках целевой системы напрямую (lsblk/blkid). При любой неуверенности
+оставляет файл Calamares нетронутым (код возврата 0, установка не прерывается)."""
+import glob, json, os, subprocess, sys
+
+BTRFS_OPTS = "defaults,compress=zstd:1"   # = fstab.conf / mount.conf
+SWAP_OPTS = "defaults,noatime"                    # подтом с файлом подкачки: без сжатия и CoW
+def log(m): print("[talos-fix-fstab] " + m, flush=True)
+
+def find_root(arg):
+    if arg and os.path.isdir(arg) and "${" not in arg: return arg.rstrip("/") or "/"
+    c = sorted(glob.glob("/tmp/calamares-root-*"), key=os.path.getmtime, reverse=True)
+    return c[0] if c else None
+
+def mounts():
+    out = subprocess.run(["findmnt", "-l", "-J", "-o", "TARGET,SOURCE,FSTYPE,OPTIONS,UUID"],
+                         check=True, capture_output=True, text=True).stdout
+    return json.loads(out)["filesystems"]
+
+def opt(options, name):
+    for o in options.split(","):
+        if o == name or o.startswith(name + "="): return o.split("=", 1)[1] if "=" in o else True
+    return None
+
+def is_ssd(source):
+    dev = source.split("[")[0]
+    try:
+        r = subprocess.run(["lsblk", "-ndo", "ROTA", dev], capture_output=True, text=True, timeout=10)
+        return r.stdout.split()[0] == "0"
+    except Exception:
+        return False
+
+def run(cmd, timeout=15):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+
+def root_source(root):
+    """Устройство, смонтированное в целевой корень (без суффикса [/subvol])."""
+    for m in mounts():
+        if m["target"] == root and m.get("source"): return m["source"].split("[")[0]
+    return None
+
+def target_disks(root):
+    """Физические диски, на которых лежит целевая система (корень и всё под ${ROOT}, в т.ч. /boot/efi)."""
+    devs = set()
+    for m in mounts():
+        t = m["target"]
+        if (t == root or t.startswith(root + "/")) and (m.get("source") or "").startswith("/dev/"):
+            devs.add(m["source"].split("[")[0])
+    disks = set()
+    for d in devs:
+        try:
+            tree = json.loads(run(["lsblk", "-s", "-J", "-o", "PATH,TYPE", d]) or "{}").get("blockdevices", [])
+        except Exception:
+            continue
+        def walk(n):
+            if n.get("type") == "disk": disks.add(n["path"])
+            for c in n.get("children") or []: walk(c)
+        for n in tree: walk(n)
+    return disks
+
+SWAP_PARTTYPE = "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"   # GPT: Linux swap
+
+def swap_partitions(root):
+    """[(устройство, UUID)] swap-разделов на дисках целевой системы."""
+    found = []
+    for disk in sorted(target_disks(root)):
+        try:
+            tree = json.loads(run(["lsblk", "-J", "-o", "PATH,TYPE,FSTYPE,PARTTYPE", disk]) or "{}").get("blockdevices", [])
+        except Exception:
+            continue
+        def walk(n):
+            if n.get("type") == "part" and (n.get("fstype") == "swap"
+                                            or (n.get("parttype") or "").lower() == SWAP_PARTTYPE):
+                dev = n["path"]
+                # blkid -p читает сигнатуру с диска, а не из кэша udev (у свежего mkswap кэш бывает пустым)
+                uuid = run(["blkid", "-p", "-s", "UUID", "-o", "value", dev]).strip() or None
+                found.append((dev, uuid))
+            for c in n.get("children") or []: walk(c)
+        for n in tree: walk(n)
+    return found
+
+def swap_lines(root, existing):
+    """Строки fstab для swap-разделов, которых ещё нет в файле."""
+    have = {l.split()[0] for l in existing
+            if len(l.split()) >= 3 and not l.lstrip().startswith("#") and l.split()[2] == "swap"}
+    out = []
+    for dev, uuid in swap_partitions(root):
+        if not uuid:
+            log("WARN: у swap-раздела %s нет UUID — пропуск" % dev); continue
+        if "UUID=" + uuid in have or dev in have: continue
+        out.append("UUID=%s  none  swap  defaults  0 0" % uuid)
+    return out
+
+def build(root, fs):
+    lines, seen = [], set()
+    for m in fs:
+        t = m["target"]
+        if m.get("fstype") != "btrfs" or not (t == root or t.startswith(root + "/")): continue
+        mp = t[len(root):] or "/"
+        if mp in seen: continue          # поверх одной точки несколько mount'ов — берём первый (нижний слой)
+        uuid = m.get("uuid")
+        if not uuid: raise ValueError("нет UUID у " + t)
+        sub = opt(m.get("options") or "", "subvol")
+        o = SWAP_OPTS if (sub and sub.strip("/").split("/")[-1] == "@swap") else BTRFS_OPTS
+        if o == BTRFS_OPTS and is_ssd(m.get("source") or ""): o += ",discard=async"
+        if sub and sub not in (True, "/"): o += ",subvol=" + sub
+        seen.add(mp); lines.append((mp, "UUID=%s  %s  btrfs  %s  0 0" % (uuid, mp, o)))
+    lines.sort(key=lambda x: (x[0] != "/", x[0].count("/"), x[0]))
+    return lines
+
+def main():
+    root = find_root(sys.argv[1] if len(sys.argv) > 1 else "")
+    if not root: log("целевой корень не найден — пропуск"); return 0
+    path = os.path.join(root, "etc", "fstab")
+    if not os.path.isfile(path): log("нет " + path + " — пропуск"); return 0
+
+    # --- btrfs-подтома (None = не трогать то, что написал Calamares) ---
+    new = []
+    try:
+        new = build(root, mounts())
+    except Exception as e:
+        log("WARN: не удалось прочитать монтирования (%s) — btrfs-записи оставлены как есть" % e)
+        new = None
+    if new == []: log("btrfs не используется — btrfs-записи не меняются")
+    elif new and new[0][0] != "/":
+        log("WARN: корень не на btrfs, а btrfs-подтомы есть — btrfs-записи оставлены как есть"); new = None
+    replace_btrfs = bool(new)
+
+    lines = open(path).read().splitlines()
+    keep = []
+    for l in lines:
+        f = l.split()
+        if replace_btrfs and len(f) >= 3 and not l.lstrip().startswith("#") and f[2] == "btrfs": continue   # заменяем
+        keep.append(l)
+    while keep and not keep[-1].strip(): keep.pop()
+
+    # --- разделы подкачки ---
+    try:
+        swaps = swap_lines(root, keep)
+    except Exception as e:
+        log("WARN: поиск swap-разделов не удался (%s)" % e); swaps = []
+
+    if not replace_btrfs and not swaps: log("fstab не меняется"); return 0
+
+    # btrfs-записи идут сразу после шапки (комментариев), до остальных; swap-разделы — в конец
+    i = 0
+    while i < len(keep) and (keep[i].lstrip().startswith("#") or not keep[i].strip()): i += 1
+    out = keep[:i] + ([l for _, l in new] if replace_btrfs else []) + keep[i:] + swaps
+    mps = [l.split()[1] for l in out if l.split() and not l.lstrip().startswith("#") and len(l.split()) >= 6]
+    dup = {m for m in mps if mps.count(m) > 1 and m not in ("none", "swap")}
+    if dup: log("WARN: дубли точек монтирования %s — fstab оставлен как есть" % sorted(dup)); return 0
+    tmp = path + ".talos-new"
+    with open(tmp, "w") as f: f.write("\n".join(out) + "\n")
+    os.replace(tmp, path); os.chmod(path, 0o644)
+    if replace_btrfs:
+        log("записано btrfs-записей: %d" % len(new))
+        for _, l in new: log("  " + l)
+    if swaps:
+        log("добавлено swap-разделов: %d" % len(swaps))
+        for l in swaps: log("  " + l)
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

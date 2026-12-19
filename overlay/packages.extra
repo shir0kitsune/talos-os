@@ -1,0 +1,91 @@
+# --- Talos OS: KDE Plasma как база ---
+plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+plasma-systemmonitor
+plasma-browser-integration
+kscreen
+powerdevil
+power-profiles-daemon
+terminus-font
+bluedevil
+kde-gtk-config
+breeze
+breeze-gtk
+breeze-icons
+xdg-desktop-portal-kde
+kwallet-pam
+kwalletmanager
+plasma-login-manager
+qt6-wayland
+xorg-xwayland
+konsole
+dolphin
+kate
+ark
+gwenview
+spectacle
+okular
+firefox
+# --- сеть / звук / bluetooth ---
+networkmanager
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+bluez
+bluez-utils
+# --- шрифты и косметика ---
+ttf-ibm-plex
+ttf-jetbrains-mono
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+fastfetch
+plymouth
+# --- инструменты ---
+git
+base-devel
+nano
+zsh
+zsh-completions
+zsh-autosuggestions
+zsh-syntax-highlighting
+zsh-history-substring-search
+vim
+htop
+man-db
+# --- брендинг (собирается из pkg/ в локальный репозиторий) ---
+talos-os-branding
+# --- загрузчик и ФС (нужны Calamares для установки) ---
+grub
+efibootmgr
+os-prober
+dosfstools
+mtools
+ntfs-3g
+btrfs-progs
+zram-generator
+xfsprogs
+exfatprogs
+cryptsetup
+lvm2
+# --- 0.2.1: графика (AMD/Intel открытые драйверы в ISO; NVIDIA ставится talos-gpu при установке) ---
+pciutils
+mesa
+vulkan-icd-loader
+vulkan-radeon
+vulkan-intel
+intel-media-driver
+# --- 0.2.1: Dolphin «как положено» (превью, MTP/SMB/SFTP, права root, плагины) ---
+kio-extras
+kio-admin
+kio-fuse
+dolphin-plugins
+ffmpegthumbs
+kdegraphics-thumbnailers
+kimageformats
+kinfocenter
+# --- 0.2.1: браузер ---
+firefox-i18n-ru

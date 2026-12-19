@@ -1,0 +1,8 @@
+NAME="Talos OS"
+PRETTY_NAME="Talos OS (Arch Linux)"
+ID=talos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;255;230;0"
+HOME_URL="https://archlinux.org/"
+LOGO=talos-os

@@ -1,0 +1,48 @@
+# Maintainer: Talos OS (fan project — not affiliated with Hypergryph / Gryphline)
+pkgname=talos-os-branding
+pkgver=0.2.5
+pkgrel=1
+pkgdesc='Endfield-inspired industrial theme for KDE Plasma: colors, Plasma/KWin themes, icons, sounds, login screen, Plymouth, GRUB'
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('plasma-desktop' 'plasma-login-manager' 'breeze' 'breeze-icons' 'konsole' 'kdialog' 'python' 'pciutils' 'gnupg' 'archlinux-keyring'
+         'zsh' 'zsh-completions' 'zsh-autosuggestions' 'zsh-syntax-highlighting' 'zsh-history-substring-search'
+         'libksysguard' 'plasma5support' 'zram-generator' 'ocean-sound-theme' 'ttf-ibm-plex' 'ttf-jetbrains-mono' 'noto-fonts' 'noto-fonts-cjk' 'noto-fonts-emoji')
+backup=('etc/talos/weather.conf')
+optdepends=('plymouth: boot splash' 'grub: boot menu theme' 'fastfetch: system info with Talos logo')
+install=talos-os-branding.install
+source=()
+
+package() {
+  local s="$startdir/data"      # src/ зарезервирован makepkg, ресурсы лежат в data/
+
+  install -d "$pkgdir"/usr/share/{color-schemes,wallpapers,konsole,libalpm/hooks,pixmaps,talos,applications} \
+             "$pkgdir"/usr/share/plasma/{desktoptheme,look-and-feel,plasmoids} \
+             "$pkgdir"/usr/lib/plasmalogin/plasmalogin.conf.d "$pkgdir"/usr/lib/sysctl.d \
+             "$pkgdir"/usr/share/aurorae/themes "$pkgdir"/usr/share/{plymouth/themes,grub/themes,sounds,icons} \
+             "$pkgdir"/etc/skel "$pkgdir"/etc/xdg/autostart "$pkgdir"/usr/bin "$pkgdir"/usr/lib/systemd/system
+
+  cp -r "$s"/color-schemes/.            "$pkgdir/usr/share/color-schemes/"
+  cp -r "$s"/plasma/desktoptheme/.      "$pkgdir/usr/share/plasma/desktoptheme/"
+  cp -r "$s"/plasma/look-and-feel/.     "$pkgdir/usr/share/plasma/look-and-feel/"
+  cp -r "$s"/plasmoids/.                "$pkgdir/usr/share/plasma/plasmoids/"      # плазмоиды Talos
+  cp -r "$s"/wallpapers/.               "$pkgdir/usr/share/wallpapers/"
+  install -m644 "$s"/zram/zram-generator.conf "$pkgdir/usr/lib/systemd/zram-generator.conf"   # zram = ОЗУ
+  install -m644 "$s"/zram/70-talos-zram.conf   "$pkgdir/usr/lib/sysctl.d/70-talos-zram.conf"
+  install -m644 "$s"/plasmalogin/*.conf "$pkgdir/usr/lib/plasmalogin/plasmalogin.conf.d/"   # обои экрана входа
+  cp -r "$s"/aurorae/.                  "$pkgdir/usr/share/aurorae/themes/"      # декорация окон KWin
+  cp -r "$s"/plymouth/talos             "$pkgdir/usr/share/plymouth/themes/talos"
+  cp -r "$s"/grub/talos                 "$pkgdir/usr/share/grub/themes/talos"
+  cp -r "$s"/sounds/.                   "$pkgdir/usr/share/sounds/"
+  cp -r "$s"/icons/.                    "$pkgdir/usr/share/icons/"
+  cp "$s"/pixmaps/*.png                 "$pkgdir/usr/share/pixmaps/"
+  cp "$s"/konsole/*                     "$pkgdir/usr/share/konsole/"
+  cp -a "$s"/skel/.                     "$pkgdir/etc/skel/"          # без .bashrc: он принадлежит пакету bash
+  cp -r "$s"/share/talos/.              "$pkgdir/usr/share/talos/"
+  cp "$s"/share/applications/*          "$pkgdir/usr/share/applications/"
+  install -m644 "$s"/autostart/*.desktop "$pkgdir/etc/xdg/autostart/"
+  install -m755 "$s"/bin/*              "$pkgdir/usr/bin/"
+  install -Dm644 "$s"/weather.conf      "$pkgdir/etc/talos/weather.conf"   # контакт для MET Norway (talos-weather)
+  install -m644 "$s"/systemd/*.service  "$pkgdir/usr/lib/systemd/system/"
+  install -m644 "$s"/hooks/*.hook       "$pkgdir/usr/share/libalpm/hooks/"
+}

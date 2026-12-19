@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- 24 или 12 -->
+    <entry name="hourFormat" type="Int"><default>24</default></entry>
+    <entry name="leadingZero" type="Bool"><default>true</default></entry>
+    <!-- разделитель часов и минут (и секунд) -->
+    <entry name="timeSeparator" type="String"><default>:</default></entry>
+    <entry name="blinkSeparator" type="Bool"><default>false</default></entry>
+    <!-- top — маленькие вверху на уровне цифр, baseline — маленькие по нижнему краю,
+         inline — тем же размером, hidden — не показывать -->
+    <entry name="secondsMode" type="String"><default>top</default></entry>
+    <!-- разделитель даты в заголовке: 2026-12-19 / 2026.12.19 / 19.12.2026 и т. п. -->
+    <entry name="dateSeparator" type="String"><default>-</default></entry>
+    <entry name="dateOrder" type="String"><default>ymd</default></entry>
+  </group>
+</kcfg>

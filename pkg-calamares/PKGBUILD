@@ -1,0 +1,26 @@
+# Maintainer: Talos OS (fan project)
+pkgname=talos-calamares-config
+pkgver=0.2.5
+pkgrel=1
+pkgdesc='Calamares configuration and Endfield-style branding for Talos OS (offline install from live squashfs + application picker)'
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('calamares' 'talos-os-branding' 'arch-install-scripts' 'polkit' 'python' 'util-linux' 'btrfs-progs')
+source=()
+
+package() {
+  local s="$startdir/data"
+  install -d "$pkgdir"/usr/share/{talos/calamares,talos/calamares/branding,applications} "$pkgdir"/usr/bin
+  cp -r "$s"/config/.            "$pkgdir/usr/share/talos/calamares/"
+  cp -r "$s"/branding/talos      "$pkgdir/usr/share/talos/calamares/branding/talos"
+  # Calamares ищет qml/ рядом с каталогом конфигурации (-c): ведём на системные QML-модули
+  ln -s /usr/share/calamares/qml "$pkgdir/usr/share/talos/calamares/qml"
+  install -m755 "$s"/bin/*       "$pkgdir/usr/bin/"
+  install -m644 "$s"/applications/*.desktop "$pkgdir/usr/share/applications/"
+  # модуль установки базовой системы: онлайн (pacstrap) или офлайн (распаковка образа) — по выбору на странице
+  install -Dm644 "$s"/modules/talosinstall/module.desc "$pkgdir/usr/lib/calamares/modules/talosinstall/module.desc"
+  install -Dm644 "$s"/modules/talosinstall/main.py     "$pkgdir/usr/lib/calamares/modules/talosinstall/main.py"
+  # модуль установки выбранных приложений (страница netinstall → talos-apps-install)
+  install -Dm644 "$s"/modules/talosapps/module.desc "$pkgdir/usr/lib/calamares/modules/talosapps/module.desc"
+  install -Dm644 "$s"/modules/talosapps/main.py     "$pkgdir/usr/lib/calamares/modules/talosapps/main.py"
+}

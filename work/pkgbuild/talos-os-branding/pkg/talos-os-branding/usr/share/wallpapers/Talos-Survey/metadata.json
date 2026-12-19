@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Talos OS" }],
+    "Description": "Топографическая съёмка: изолинии, маршрут, точки замера",
+    "Id": "Talos-Survey",
+    "License": "CC-BY-SA-4.0",
+    "Name": "Talos Survey"
+  },
+  "KPackageStructure": "Wallpaper/Images"
+}
