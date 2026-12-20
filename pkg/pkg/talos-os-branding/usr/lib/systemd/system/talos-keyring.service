@@ -1,0 +1,16 @@
+[Unit]
+Description=Initialize pacman keyring (Talos OS, first boot safety net)
+ConditionPathExists=!/var/lib/talos/keyring-ok
+ConditionPathExists=!/run/archiso
+After=local-fs.target time-set.target systemd-timesyncd.service
+Wants=systemd-timesyncd.service
+
+[Service]
+# simple + RemainAfterExit: загрузка не ждёт окончания (скрипт может ждать синхронизации часов до 2 минут)
+Type=simple
+ExecStart=/usr/bin/talos-keyring
+RemainAfterExit=yes
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[General]
+ColorScheme=EndfieldLight
+AccentColor=255,230,0
+TerminalApplication=konsole
+fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
+font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=Talos-Endfield
+
+[Sounds]
+Theme=talos
+
+[KDE]
+LookAndFeelPackage=org.talos.endfield.desktop
+widgetStyle=Breeze

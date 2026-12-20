@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""talos-weather — данные для плазмоида погоды Talos (org.talos.weather).
+
+Прогноз — MET Norway Locationforecast 2.0 (тот же поставщик, что у GNOME Weather / libgweather).
+Местоположение — по IP (ipinfo.io, запасной ipapi.co) или вручную; поиск города — Nominatim (OpenStreetMap).
+
+  talos-weather auto                 местоположение по IP + прогноз
+  talos-weather LAT LON [ИМЯ]        прогноз для координат
+  talos-weather --search ЗАПРОС      поиск населённого пункта (JSON-список)
+
+Вывод — одна строка JSON. Ответы кешируются в ~/.cache/talos-weather (MET Norway требует уважать Expires
+и не запрашивать чаще; местоположение по IP — на 6 часов). Без сети отдаётся последний кеш с "stale": true.
+
+Условия MET Norway: в User-Agent должно быть название приложения и контакт. Укажите свой в
+/etc/talos/weather.conf (строка contact=...) или переменной TALOS_WEATHER_CONTACT.
+"""
+import json, os, sys, time, hashlib, urllib.request, urllib.parse, urllib.error
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime, formatdate
+
+VERSION = "0.2.5"
+CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "talos-weather")
+
+def contact():
+    c = os.environ.get("TALOS_WEATHER_CONTACT", "")
+    try:
+        for line in open("/etc/talos/weather.conf"):
+            if line.strip().startswith("contact=") and not c:
+                c = line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return c or "Talos OS"
+UA = f"talos-os-weather/{VERSION} ({contact()})"
+
+def cache_path(key):
+    os.makedirs(CACHE, exist_ok=True)
+    return os.path.join(CACHE, hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
+
+def fetch(url, key, ttl=None, conditional=True):
+    """GET с кешем. ttl — свой срок жизни (сек.), иначе по заголовку Expires. Возвращает (данные, устарели?)."""
+    path = cache_path(key)
+    cached = None
+    try:
+        cached = json.load(open(path))
+        if time.time() < cached["expires"]:
+            return cached["data"], False
+    except (OSError, ValueError, KeyError):
+        cached = None
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    if conditional and cached and cached.get("last_modified"):
+        req.add_header("If-Modified-Since", cached["last_modified"])
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = json.load(r)
+            exp = time.time() + (ttl or 1800)
+            if ttl is None and r.headers.get("Expires"):
+                try: exp = parsedate_to_datetime(r.headers["Expires"]).timestamp()
+                except (TypeError, ValueError): pass
+            json.dump({"expires": exp, "last_modified": r.headers.get("Last-Modified"), "data": data}, open(path, "w"))
+            return data, False
+    except urllib.error.HTTPError as e:
+        if e.code == 304 and cached:
+            cached["expires"] = time.time() + (ttl or 1800)
+            json.dump(cached, open(path, "w"))
+            return cached["data"], False
+        if cached: return cached["data"], True
+        raise
+    except (urllib.error.URLError, OSError, ValueError):
+        if cached: return cached["data"], True
+        raise
+
+# ---------------------------------------------------------------- местоположение
+def geoip():
+    try:
+        d, _ = fetch("https://ipinfo.io/json", "geoip-ipinfo", ttl=6 * 3600, conditional=False)
+        lat, lon = (float(x) for x in d["loc"].split(","))
+        return lat, lon, d.get("city") or d.get("region") or ""
+    except Exception:
+        d, _ = fetch("https://ipapi.co/json/", "geoip-ipapi", ttl=6 * 3600, conditional=False)
+        return float(d["latitude"]), float(d["longitude"]), d.get("city") or d.get("region") or ""
+
+def search(q):
+    lang = (os.environ.get("LANG", "en").split(".")[0].split("_")[0]) or "en"
+    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
+        {"q": q, "format": "jsonv2", "limit": 8, "addressdetails": 1, "accept-language": lang})
+    d, _ = fetch(url, "search-" + lang + q.lower(), ttl=30 * 86400, conditional=False)
+    out = []
+    for p in d:
+        a = p.get("address", {})
+        name = a.get("city") or a.get("town") or a.get("village") or a.get("hamlet") or p.get("name") or ""
+        out.append({"name": name, "label": p.get("display_name", name),
+                    "lat": round(float(p["lat"]), 4), "lon": round(float(p["lon"]), 4)})
+    return out
+
+# ---------------------------------------------------------------- коды погоды MET → значок и подпись
+COND = {  # базовый код (без _day/_night/_polartwilight) → (значок, подпись)
+    "clearsky": ("weather-clear", "Clear"), "fair": ("weather-few-clouds", "Fair"),
+    "partlycloudy": ("weather-clouds", "Partly cloudy"), "cloudy": ("weather-overcast", "Cloudy"),
+    "fog": ("weather-fog", "Fog"),
+    "lightrainshowers": ("weather-showers-scattered", "Light showers"), "rainshowers": ("weather-showers-scattered", "Showers"),
+    "heavyrainshowers": ("weather-showers", "Heavy showers"),
+    "lightrain": ("weather-showers-scattered", "Light rain"), "rain": ("weather-showers", "Rain"), "heavyrain": ("weather-showers", "Heavy rain"),
+    "lightsleet": ("weather-snow-rain", "Light sleet"), "sleet": ("weather-snow-rain", "Sleet"), "heavysleet": ("weather-snow-rain", "Heavy sleet"),
+    "lightsleetshowers": ("weather-snow-rain", "Sleet showers"), "sleetshowers": ("weather-snow-rain", "Sleet showers"),
+    "heavysleetshowers": ("weather-snow-rain", "Heavy sleet showers"),
+    "lightsnow": ("weather-snow-scattered", "Light snow"), "snow": ("weather-snow", "Snow"), "heavysnow": ("weather-snow", "Heavy snow"),
+    "lightsnowshowers": ("weather-snow-scattered", "Snow showers"), "snowshowers": ("weather-snow-scattered", "Snow showers"),
+    "heavysnowshowers": ("weather-snow", "Heavy snow showers"),
+}
+NIGHT_VARIANT = {"weather-clear": "weather-clear-night", "weather-few-clouds": "weather-few-clouds-night",
+                 "weather-clouds": "weather-clouds-night"}
+
+def cond(code):
+    if not code: return "weather-none-available", "—"
+    base, _, part = code.partition("_")
+    thunder = "thunder" in base
+    base = base.replace("andthunder", "")
+    icon, label = COND.get(base, ("weather-none-available", base))
+    if thunder: icon, label = "weather-storm", label + ", thunder"
+    if part == "night": icon = NIGHT_VARIANT.get(icon, icon)
+    return icon, label
+
+# ---------------------------------------------------------------- прогноз
+def forecast(lat, lon, name):
+    lat, lon = round(lat, 4), round(lon, 4)    # условия MET: не больше 4 знаков
+    url = f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat}&lon={lon}"
+    d, stale = fetch(url, f"met-{lat}-{lon}")
+    ts = d["properties"]["timeseries"]
+    def local(t): return datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone()
+    now = datetime.now(timezone.utc).astimezone()
+    # текущий — ближайшая точка не позже чем час назад
+    cur = next((p for p in ts if local(p["time"]) > now.replace(minute=0, second=0, microsecond=0) - timedelta(hours=1)), ts[0])
+    det = cur["data"]["instant"]["details"]
+    nxt = cur["data"].get("next_1_hours") or cur["data"].get("next_6_hours") or {}
+    icon, label = cond(nxt.get("summary", {}).get("symbol_code"))
+    result = {
+        "location": name, "lat": lat, "lon": lon, "stale": stale,
+        "updated": local(d["properties"]["meta"]["updated_at"]).strftime("%H:%M"),
+        "current": {"temp": det.get("air_temperature"), "icon": icon, "label": label,
+                    "wind": det.get("wind_speed"), "wind_dir": det.get("wind_from_direction"),
+                    "humidity": det.get("relative_humidity"), "pressure": round(det["air_pressure_at_sea_level"] * 0.750062,1) if det.get("air_pressure_at_sea_level") is not None else None,
+                    "clouds": det.get("cloud_area_fraction"),
+                    "precip": (nxt.get("details") or {}).get("precipitation_amount", 0)},
+        "hourly": [], "daily": [],
+    }
+    # почасовой на 24 ч (каждые 3 ч — компактнее для виджета)
+    for p in ts:
+        t = local(p["time"])
+        if t < now.replace(minute=0, second=0, microsecond=0): continue
+        if len(result["hourly"]) >= 8: break
+        if (t.hour % 3) != 0 and result["hourly"]: continue
+        n1 = p["data"].get("next_1_hours") or p["data"].get("next_6_hours") or {}
+        result["hourly"].append({"time": t.strftime("%H:%M"), "temp": p["data"]["instant"]["details"].get("air_temperature"),
+                                 "icon": cond(n1.get("summary", {}).get("symbol_code"))[0],
+                                 "precip": (n1.get("details") or {}).get("precipitation_amount", 0)})
+    # по дням: мин/макс по всем точкам суток, значок — днём (ближе к 12:00), осадки — сумма
+    days = {}
+    for p in ts:
+        t = local(p["time"]); k = t.date()
+        dd = days.setdefault(k, {"temps": [], "icon": None, "best": 99, "precip": 0.0})
+        dd["temps"].append(p["data"]["instant"]["details"].get("air_temperature"))
+        n6 = p["data"].get("next_6_hours"); n1 = p["data"].get("next_1_hours")
+        blk = n6 or n1
+        if blk and abs(t.hour - 12) < dd["best"]:
+            dd["best"] = abs(t.hour - 12); dd["icon"] = cond(blk.get("summary", {}).get("symbol_code"))[0]
+        # осадки: часовые суммы, пока они есть; дальше точки идут через 6 ч — их 6-часовые суммы не перекрываются
+        if n1 and "precipitation_amount" in (n1.get("details") or {}):
+            dd["precip"] += n1["details"]["precipitation_amount"]
+        elif n6:
+            dd["precip"] += (n6.get("details") or {}).get("precipitation_amount", 0)
+    for k in sorted(days)[:7]:
+        dd = days[k]; temps = [x for x in dd["temps"] if x is not None]
+        if not temps: continue
+        result["daily"].append({"day": k.strftime("%a").upper(), "date": k.strftime("%d.%m"),
+                                "min": min(temps), "max": max(temps), "icon": dd["icon"] or "weather-none-available",
+                                "precip": round(dd["precip"], 1)})
+    return result
+
+def main(argv):
+    try:
+        if argv and argv[0] == "--search":
+            print(json.dumps(search(" ".join(argv[1:])), ensure_ascii=False)); return 0
+        if not argv or argv[0] == "auto":
+            lat, lon, name = geoip()
+        else:
+            lat, lon = float(argv[0]), float(argv[1]); name = " ".join(argv[2:])
+        print(json.dumps(forecast(lat, lon, name), ensure_ascii=False)); return 0
+    except Exception as e:
+        print(json.dumps({"error": f"{type(e).__name__}: {e}"}, ensure_ascii=False)); return 1
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

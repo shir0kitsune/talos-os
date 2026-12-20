@@ -1,0 +1,40 @@
+[kdeglobals][General]
+ColorScheme=EndfieldLight
+TerminalApplication=konsole
+fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
+font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+activeFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][Icons]
+Theme=Talos-Endfield
+
+[kdeglobals][Sounds]
+Theme=talos
+
+[plasmarc][Theme]
+name=talos-endfield
+
+[kcminputrc][Mouse]
+cursorTheme=breeze_cursors
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__TalosEndfield
+ButtonsOnLeft=
+ButtonsOnRight=IAX
+
+[kwinrc][Windows]
+BorderlessMaximizedWindows=false
+
+[ksplashrc][KSplash]
+Theme=org.talos.endfield.desktop
+Engine=KSplashQML
+
+[kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/Talos-Ridge/

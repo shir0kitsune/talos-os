@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Talos OS
+Description=Endfield-inspired industrial boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/talos
+ScriptFile=/usr/share/plymouth/themes/talos/talos.script

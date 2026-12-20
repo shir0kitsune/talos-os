@@ -3,8 +3,8 @@
     "KPlugin": {
         "Authors": [ { "Name": "Talos OS" } ],
         "Category": "Environment and Weather",
-        "Description": "Weather forecast in the Talos OS HUD style (MET Norway, location by IP or set manually)",
-        "Description[ru]": "Прогноз погоды в HUD-стиле Talos OS (MET Norway, местоположение по IP или вручную)",
+        "Description": "Weather forecast in the Talos OS HUD style",
+        "Description[ru]": "Прогноз погоды в HUD-стиле Talos OS",
         "FormFactors": [ "desktop", "panel" ],
         "Icon": "weather-few-clouds",
         "Id": "org.talos.weather",

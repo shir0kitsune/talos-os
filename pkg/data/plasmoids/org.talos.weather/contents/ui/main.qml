@@ -184,7 +184,7 @@ PlasmoidItem {
                         model: root.cur ? [
                             ["WIND", Number(root.cur.wind).toFixed(1) + " m/s " + root.compass(root.cur.wind_dir)],
                             ["HUM", Math.round(root.cur.humidity) + "%"],
-                            ["PRES", Math.round(root.cur.pressure) + " hPa"],
+                            ["PRES", Math.round(root.cur.pressure) + " mmHg"],
                             ["PREC", Number(root.cur.precip).toFixed(1) + " mm"]
                         ] : []
                         delegate: RowLayout {
