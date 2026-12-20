@@ -1,9 +1,0 @@
-{
-  "KPlugin": {
-    "Authors": [{ "Name": "Talos OS" }],
-    "Id": "TalosII-Day",
-    "License": "CC-BY-SA-4.0",
-    "Name": "Talos-II Day Shift"
-  },
-  "KPackageStructure": "Wallpaper/Images"
-}

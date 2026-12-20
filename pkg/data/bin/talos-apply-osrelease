@@ -4,6 +4,8 @@ rm -f /etc/os-release
 cat > /etc/os-release <<'OSR'
 NAME="Talos OS"
 PRETTY_NAME="Talos OS (Arch Linux)"
+VERSION="0.3.7"
+VERSION_ID="0.3.7 (Perlica)"
 ID=talos
 ID_LIKE=arch
 BUILD_ID=rolling

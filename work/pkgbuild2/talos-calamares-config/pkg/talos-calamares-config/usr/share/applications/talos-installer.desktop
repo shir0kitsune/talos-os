@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Install Talos OS
-Comment=Install Talos OS to disk (Calamares)
-Exec=talos-install-launcher
-Icon=calamares
-Terminal=false
-Categories=System;

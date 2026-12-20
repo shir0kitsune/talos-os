@@ -1,8 +1,0 @@
-[Sound Theme]
-Name=Talos OS // Endfield Industries
-Comment=Metallic shings, crystal blips, mechanical clicks
-Directories=stereo
-Inherits=ocean
-
-[stereo]
-OutputProfile=stereo
