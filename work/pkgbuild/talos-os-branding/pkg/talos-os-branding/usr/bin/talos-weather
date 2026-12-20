@@ -138,7 +138,7 @@ def forecast(lat, lon, name):
         "updated": local(d["properties"]["meta"]["updated_at"]).strftime("%H:%M"),
         "current": {"temp": det.get("air_temperature"), "icon": icon, "label": label,
                     "wind": det.get("wind_speed"), "wind_dir": det.get("wind_from_direction"),
-                    "humidity": det.get("relative_humidity"), "pressure": det.get("air_pressure_at_sea_level"),
+                    "humidity": det.get("relative_humidity"), "pressure": round(det["air_pressure_at_sea_level"] * 0.750062,1) if det.get("air_pressure_at_sea_level") is not None else None,
                     "clouds": det.get("cloud_area_fraction"),
                     "precip": (nxt.get("details") or {}).get("precipitation_amount", 0)},
         "hourly": [], "daily": [],

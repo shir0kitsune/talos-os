@@ -6,9 +6,9 @@ xdata = pkgtype=pkg
 pkgver = 0.2.5-1
 pkgdesc = Endfield-inspired industrial theme for KDE Plasma: colors, Plasma/KWin themes, icons, sounds, login screen, Plymouth, GRUB
 url = 
-builddate = 1797703581
+builddate = 1797761571
 packager = Unknown Packager
-size = 22034523
+size = 21765088
 arch = any
 license = GPL-3.0-or-later
 backup = etc/talos/weather.conf
