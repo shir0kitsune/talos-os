@@ -1,6 +1,6 @@
 # Maintainer: Talos OS (fan project)
 pkgname=talos-calamares-config
-pkgver=0.3.3
+pkgver=0.3.7
 pkgrel=1
 pkgdesc='Calamares configuration and Endfield-style branding for Talos OS (offline install from live squashfs + application picker)'
 arch=('any')

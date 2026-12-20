@@ -10,10 +10,10 @@ windowPlacement: center
 strings:
     productName:         Talos OS
     shortProductName:    Talos
-    version:             0.3.3
-    shortVersion:        0.3.3
-    versionedName:       Talos OS 0.3.3
-    shortVersionedName:  Talos 0.3.3
+    version:             0.3.7
+    shortVersion:        0.3.7
+    versionedName:       Talos OS 0.3.7
+    shortVersionedName:  Talos 0.3.7
     bootloaderEntryName: Talos OS
     productUrl:          https://archlinux.org/
     supportUrl:          https://archlinux.org/
