@@ -1,0 +1,165 @@
+# Talos OS — конфигурация zsh в стиле системы (HUD Endfield: «чернила», жёлтая метка, «//»).
+# Подключается из ~/.zshrc строкой  source /usr/share/talos/zshrc
+# Свои настройки пишите в ~/.zshrc ПОСЛЕ этой строки. Отключить приветствие: export TALOS_NO_FETCH=1
+[[ -o interactive ]] || return
+
+# ---------------------------------------------------------------- история
+HISTFILE=${HISTFILE:-${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history}
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks hist_verify
+
+# ---------------------------------------------------------------- поведение
+setopt auto_cd auto_pushd pushd_ignore_dups pushd_silent   # «..» и имя папки без cd; cd -<Tab> — история папок
+setopt interactive_comments extended_glob no_beep no_flow_control
+setopt prompt_subst
+WORDCHARS=${WORDCHARS//[\/.=-]}                              # Ctrl+W/Alt+Backspace режут путь по «/»
+
+# ---------------------------------------------------------------- клавиши (emacs-режим + привычные клавиши KDE)
+bindkey -e
+typeset -gA key=(
+  Home "${terminfo[khome]}" End "${terminfo[kend]}" Delete "${terminfo[kdch1]}" Insert "${terminfo[kich1]}"
+  Up "${terminfo[kcuu1]}" Down "${terminfo[kcud1]}" PageUp "${terminfo[kpp]}" PageDown "${terminfo[knp]}"
+  ShiftTab "${terminfo[kcbt]}"
+)
+[[ -n ${key[Home]}     ]] && bindkey "${key[Home]}"     beginning-of-line
+[[ -n ${key[End]}      ]] && bindkey "${key[End]}"      end-of-line
+[[ -n ${key[Delete]}   ]] && bindkey "${key[Delete]}"   delete-char
+[[ -n ${key[Insert]}   ]] && bindkey "${key[Insert]}"   overwrite-mode
+[[ -n ${key[PageUp]}   ]] && bindkey "${key[PageUp]}"   beginning-of-buffer-or-history
+[[ -n ${key[PageDown]} ]] && bindkey "${key[PageDown]}" end-of-buffer-or-history
+[[ -n ${key[ShiftTab]} ]] && bindkey "${key[ShiftTab]}" reverse-menu-complete
+bindkey '^[[1;5C' forward-word                                # Ctrl+стрелки — по словам
+bindkey '^[[1;5D' backward-word
+bindkey '^[[3;5~' kill-word                                   # Ctrl+Delete / Ctrl+Backspace
+bindkey '^H' backward-kill-word
+# клавиши верны только в режиме приложения терминала
+if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
+  autoload -Uz add-zle-hook-widget
+  _talos_keypad_on()  { echoti smkx }
+  _talos_keypad_off() { echoti rmkx }
+  add-zle-hook-widget zle-line-init   _talos_keypad_on
+  add-zle-hook-widget zle-line-finish _talos_keypad_off
+fi
+
+# ---------------------------------------------------------------- дополнение
+[[ -z $LS_COLORS ]] && (( $+commands[dircolors] )) && eval "$(dircolors -b)"
+fpath=(/usr/share/zsh/site-functions $fpath)
+autoload -Uz compinit
+_talos_zcache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+[[ -d $_talos_zcache ]] || mkdir -p $_talos_zcache
+compinit -d $_talos_zcache/zcompdump-$ZSH_VERSION
+zstyle ':completion:*' cache-path $_talos_zcache
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' menu select                                         # стрелками по вариантам
+zstyle ':completion:*' matcher-list 'm:{a-zа-яё}={A-ZА-ЯЁ}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{yellow}▌%f%B %d%b'           # заголовки групп — HUD-меткой
+zstyle ':completion:*:messages'     format '%F{8}// %d%f'
+zstyle ':completion:*:warnings'     format '%F{red}// нет совпадений%f'
+zstyle ':completion:*:corrections'  format '%F{yellow}▌%f%B %d (ошибок: %e)%b'
+zstyle ':completion:*' squeeze-slashes true
+zstyle ':completion:*:*:kill:*' menu yes select
+zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
+zstyle ':completion:*' rehash true                                          # новые программы видны сразу
+
+# ---------------------------------------------------------------- цвета и сокращения
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias la='ls -lAh'
+alias grep='grep --color=auto'
+alias diff='diff --color=auto'
+alias ip='ip -color=auto'
+alias df='df -h' du='du -h' free='free -h'
+alias ..='cd ..' ...='cd ../..'
+alias cp='cp -i' mv='mv -i'
+alias day='talos-theme light' night='talos-theme dark'
+alias priestess='talos-priestess'
+# обновить всё: репозитории + AUR (paru), если он есть
+update() { if (( $+commands[paru] )); then paru -Syu "$@"; else sudo pacman -Syu "$@"; fi }
+# какой пакет даёт команду/файл
+owns() { pacman -Qo "${1:A}" 2>/dev/null || pacman -Qo "$(command -v $1)" }
+export LESS='-R --mouse --wheel-lines=3'
+export MANPAGER="less -R --use-color -Dd+y -Du+b"                           # man: заголовки жёлтым
+
+# ---------------------------------------------------------------- приглашение
+# ▌ user@host // ~/путь  ⎇ ветка ●
+# ▶                                                         ✕ 1 · 12s · 11:28
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' unstagedstr '%F{red}●%f'
+zstyle ':vcs_info:git:*' stagedstr '%F{yellow}●%f'
+zstyle ':vcs_info:git:*' formats '  %F{8}⎇%f %b%u%c'
+zstyle ':vcs_info:git:*' actionformats '  %F{8}⎇%f %b %F{red}[%a]%f%u%c'
+
+typeset -g _talos_t0=0 _talos_dur=''
+_talos_preexec() {
+  _talos_t0=$EPOCHSECONDS
+  print -rn -- $'\e]0;'"${1[1,60]} // ${HOST%%.*}"$'\a'                 # заголовок вкладки Konsole
+}
+_talos_precmd() {
+  local rc=$?
+  vcs_info
+  _talos_dur=''
+  if (( _talos_t0 )); then
+    local s=$(( EPOCHSECONDS - _talos_t0 ))
+    if (( s >= 60 )); then _talos_dur="%F{8}$(( s / 60 ))m$(( s % 60 ))s · %f"
+    elif (( s >= 5 )); then _talos_dur="%F{8}${s}s · %f"; fi
+    _talos_t0=0
+  fi
+  print -Pn "\e]0;%~ // %m\a"
+  return $rc
+}
+zmodload zsh/datetime
+add-zsh-hook preexec _talos_preexec
+add-zsh-hook precmd  _talos_precmd
+# если стоит grml-zsh-config (в образ Talos он не входит), у него своё приглашение — выключаем его
+(( $+functions[prompt] )) && prompt off 2>/dev/null
+
+_talos_user='%(!.%F{red}%B%n%b%f.%B%n%b)'                                   # root — красным
+PROMPT=$'\n%F{yellow}▌%f '"${_talos_user}"'%F{8}@%m%f %F{8}//%f %B%~%b${vcs_info_msg_0_}'$'\n''%(?.%F{yellow}.%F{red})▶%f '
+RPROMPT='%(?..%F{red}✕ %?%f %F{8}·%f )${_talos_dur}%F{8}%D{%H:%M}%f'
+PROMPT2='%F{8}·%f '
+SPROMPT='исправить %F{red}%R%f на %F{yellow}%r%f? [д/н/а/и] '
+
+# ---------------------------------------------------------------- плагины (если установлены)
+_talos_plug() { [[ -r $1 ]] && source $1 }
+_talos_plug /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+_talos_plug /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if (( ${+ZSH_HIGHLIGHT_STYLES} )); then
+  ZSH_HIGHLIGHT_STYLES[command]='fg=default,bold'
+  ZSH_HIGHLIGHT_STYLES[builtin]='fg=default,bold'
+  ZSH_HIGHLIGHT_STYLES[alias]='fg=default,bold'
+  ZSH_HIGHLIGHT_STYLES[function]='fg=default,bold'
+  ZSH_HIGHLIGHT_STYLES[precommand]='fg=yellow,bold'                          # sudo, exec…
+  ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bold'
+  ZSH_HIGHLIGHT_STYLES[path]='underline'
+  ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=yellow'
+  ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=yellow'
+  ZSH_HIGHLIGHT_STYLES[comment]='fg=8'
+  ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=yellow'
+fi
+_talos_plug /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+if (( $+functions[history-substring-search-up] )); then                     # ↑/↓ — поиск по набранному началу
+  HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND='fg=yellow,bold'
+  HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND='fg=red,bold'
+  [[ -n ${key[Up]}   ]] && bindkey "${key[Up]}"   history-substring-search-up
+  [[ -n ${key[Down]} ]] && bindkey "${key[Down]}" history-substring-search-down
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+fi
+# «команда не найдена» → подсказка пакета (если установлен pkgfile)
+_talos_plug /usr/share/doc/pkgfile/command-not-found.zsh
+unfunction _talos_plug
+
+# ---------------------------------------------------------------- приветствие
+if [[ -z ${TALOS_NO_FETCH:-} && -z ${TALOS_FETCHED:-} ]] && (( $+commands[fastfetch] )); then
+  export TALOS_FETCHED=1; fastfetch
+fi
+(( RANDOM % 64 == 0 )) && [[ -z ${TALOS_NO_FETCH:-} ]] && (( $+commands[talos-priestess] )) && talos-priestess --whisper
+true

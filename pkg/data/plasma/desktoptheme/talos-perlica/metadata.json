@@ -1,0 +1,16 @@
+{
+  "KPackageStructure": "Plasma/Theme",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Talos OS"
+      }
+    ],
+    "Description": "Perlica · Pearl, graphite and electric violet",
+    "Id": "talos-perlica",
+    "License": "GPL-3.0+",
+    "Name": "Talos · Perlica (Day)",
+    "Version": "0.3.3"
+  },
+  "X-Plasma-API": "5.0"
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Endministrator Onboarding
+GenericName=Talos OS setup
+GenericName[ru]=Настройка Talos OS
+Comment=Choose your shift, desktop theme, GPU drivers and snapshots
+Comment[ru]=Оформление, смена, драйверы и снимки системы
+Exec=/usr/bin/talos-onboarding
+Icon=talos-onboarding
+Categories=Settings;System;
+Keywords=Talos;Perlica;Endfield;Welcome;Snapper;GPU;
+Keywords[ru]=Талос;Перлика;Приветствие;Драйверы;Темы;Снимки;
+StartupNotify=true

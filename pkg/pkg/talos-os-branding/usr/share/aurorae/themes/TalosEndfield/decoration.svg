@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1392"
+   height="140"
+   viewBox="0 0 1392 140"
+   version="1.1"
+   id="svg2030"
+   sodipodi:docname="decoration.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview2030"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1"
+     inkscape:cx="882.49999"
+     inkscape:cy="0.99999999"
+     inkscape:window-width="1536"
+     inkscape:window-height="788"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2030" />
+  <defs
+     id="defs32">
+    <linearGradient
+       id="linearGradient37"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop37" />
+      <stop
+         offset="0.3"
+         stop-color="#000"
+         stop-opacity="0.043"
+         id="stop36" />
+      <stop
+         offset="0.65"
+         stop-color="#000"
+         stop-opacity="0.162"
+         id="stop35" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.360"
+         id="stop34" />
+    </linearGradient>
+    <linearGradient
+       id="g1"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop1" />
+      <stop
+         offset="0.30000000000000004"
+         stop-color="#000"
+         stop-opacity="0.043"
+         id="stop2" />
+      <stop
+         offset="0.65"
+         stop-color="#000"
+         stop-opacity="0.162"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.360"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="g2"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop5" />
+      <stop
+         offset="0.30000000000000004"
+         stop-color="#000"
+         stop-opacity="0.043"
+         id="stop6" />
+      <stop
+         offset="0.65"
+         stop-color="#000"
+         stop-opacity="0.162"
+         id="stop7" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.360"
+         id="stop8" />
+    </linearGradient>
+    <linearGradient
+       id="g3"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.360"
+         id="stop9" />
+      <stop
+         offset="0.35"
+         stop-color="#000"
+         stop-opacity="0.162"
+         id="stop10" />
+      <stop
+         offset="0.7"
+         stop-color="#000"
+         stop-opacity="0.043"
+         id="stop11" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop12" />
+    </linearGradient>
+    <linearGradient
+       id="g4"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.360"
+         id="stop13" />
+      <stop
+         offset="0.35"
+         stop-color="#000"
+         stop-opacity="0.162"
+         id="stop14" />
+      <stop
+         offset="0.7"
+         stop-color="#000"
+         stop-opacity="0.043"
+         id="stop15" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop16" />
+    </linearGradient>
+    <linearGradient
+       id="g5"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop17" />
+      <stop
+         offset="0.30000000000000004"
+         stop-color="#000"
+         stop-opacity="0.022"
+         id="stop18" />
+      <stop
+         offset="0.65"
+         stop-color="#000"
+         stop-opacity="0.081"
+         id="stop19" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.180"
+         id="stop20" />
+    </linearGradient>
+    <linearGradient
+       id="g6"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop21" />
+      <stop
+         offset="0.30000000000000004"
+         stop-color="#000"
+         stop-opacity="0.022"
+         id="stop22" />
+      <stop
+         offset="0.65"
+         stop-color="#000"
+         stop-opacity="0.081"
+         id="stop23" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.180"
+         id="stop24" />
+    </linearGradient>
+    <linearGradient
+       id="g7"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.180"
+         id="stop25" />
+      <stop
+         offset="0.35"
+         stop-color="#000"
+         stop-opacity="0.081"
+         id="stop26" />
+      <stop
+         offset="0.7"
+         stop-color="#000"
+         stop-opacity="0.022"
+         id="stop27" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop28" />
+    </linearGradient>
+    <linearGradient
+       id="g8"
+       x1="0"
+       y1="0"
+       x2="0"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#000"
+         stop-opacity="0.180"
+         id="stop29" />
+      <stop
+         offset="0.35"
+         stop-color="#000"
+         stop-opacity="0.081"
+         id="stop30" />
+      <stop
+         offset="0.7"
+         stop-color="#000"
+         stop-opacity="0.022"
+         id="stop31" />
+      <stop
+         offset="1"
+         stop-color="#000"
+         stop-opacity="0.000"
+         id="stop32" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g3"
+       id="radialGradient2032"
+       cx="15.970617"
+       cy="4.009212"
+       fx="15.970617"
+       fy="4.009212"
+       r="8"
+       gradientTransform="matrix(-1.99847,0.00232355,-0.00344504,-2.9958307,47.90123,11.98763)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g3"
+       id="radialGradient2033"
+       cx="-0.041913867"
+       cy="4"
+       fx="-0.041913867"
+       fy="4"
+       r="8"
+       gradientTransform="matrix(2.0323705,-3.4415709e-5,9.223841e-5,3.0337495,0.0429017,-12.135)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g3"
+       id="radialGradient2034"
+       cx="15.920999"
+       cy="15.90238"
+       fx="15.920999"
+       fy="15.90238"
+       r="8"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.9997866,5.0178178e-4,-6.6797134e-4,1.4984466,-15.827224,-11.839043)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g3"
+       id="radialGradient2034-4"
+       cx="15.920999"
+       cy="15.90238"
+       fx="15.920999"
+       fy="15.90238"
+       r="8"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.9997866,5.0178178e-4,-6.6797134e-4,1.4984466,-31.8272,-11.839043)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g7"
+       id="radialGradient2032-6"
+       cx="15.970617"
+       cy="4.009212"
+       fx="15.970617"
+       fy="4.009212"
+       r="8"
+       gradientTransform="matrix(-1.99847,0.00232355,-0.00344504,-2.9958307,47.90123,11.98763)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g7"
+       id="radialGradient2032-6-6"
+       cx="15.970617"
+       cy="4.009212"
+       fx="15.970617"
+       fy="4.009212"
+       r="8"
+       gradientTransform="matrix(-1.99847,0.00232355,-0.00344504,-2.9958307,31.90123,11.98763)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g7"
+       id="radialGradient2034-8"
+       cx="15.920999"
+       cy="15.90238"
+       fx="15.920999"
+       fy="15.90238"
+       r="8"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.9997866,5.0178178e-4,-6.6797134e-4,1.4984466,-15.827224,-11.839043)" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#g7"
+       id="radialGradient2034-8-2"
+       cx="15.920999"
+       cy="15.90238"
+       fx="15.920999"
+       fy="15.90238"
+       r="8"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1.9997866,5.0178178e-4,-6.6797134e-4,1.4984466,-31.827224,-11.839043)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#g2"
+       id="linearGradient34"
+       x1="0"
+       y1="14"
+       x2="16"
+       y2="14"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#g3"
+       id="linearGradient39"
+       x1="0"
+       y1="14"
+       x2="16"
+       y2="14"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#g6"
+       id="linearGradient41"
+       x1="696"
+       y1="14"
+       x2="712"
+       y2="14"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#g8"
+       id="linearGradient43"
+       x1="0"
+       y1="14"
+       x2="16"
+       y2="14"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     id="decoration-top"
+     transform="translate(0,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="12"
+       fill="url(#g1)"
+       id="rect33" />
+    <rect
+       x="0"
+       y="12"
+       width="100"
+       height="4"
+       fill="#FFE600"
+       id="rect34" />
+  </g>
+  <g
+     id="decoration-topleft"
+     transform="translate(120,0)">
+    <rect
+       id="rect1"
+       width="16"
+       height="4"
+       x="0"
+       y="12"
+       style="stroke-width:1.0132;fill:url(#linearGradient34)" />
+    <rect
+       id="rect2033"
+       width="16"
+       height="12"
+       x="0"
+       y="0"
+       style="fill:url(#radialGradient2034);fill-opacity:1;stroke-width:0.866025" />
+    <rect
+       x="15"
+       y="12"
+       width="1"
+       height="4"
+       fill="#ffe600"
+       id="rect252" />
+  </g>
+  <g
+     id="decoration-topright"
+     transform="translate(156,0)">
+    <rect
+       id="rect37"
+       width="16"
+       height="4"
+       x="0"
+       y="12"
+       style="stroke-width:1.1547;fill:url(#linearGradient39)" />
+    <rect
+       id="rect2033-4"
+       width="16"
+       height="12"
+       x="-16"
+       y="0"
+       style="fill:url(#radialGradient2034-4);fill-opacity:1;stroke-width:0.866025"
+       transform="scale(-1,1)" />
+    <rect
+       x="0"
+       y="12"
+       width="1"
+       height="4"
+       fill="#FFE600"
+       id="rect470" />
+  </g>
+  <g
+     id="decoration-left"
+     transform="translate(192,0)">
+    <rect
+       x="0"
+       y="0"
+       width="15"
+       height="100"
+       fill="url(#g2)"
+       id="rect472" />
+    <rect
+       x="15"
+       y="0"
+       width="1"
+       height="100"
+       fill="#A8A8A1"
+       id="rect473" />
+  </g>
+  <g
+     id="decoration-right"
+     transform="translate(228,0)">
+    <rect
+       x="1"
+       y="0"
+       width="15"
+       height="100"
+       fill="url(#g3)"
+       id="rect475" />
+    <rect
+       x="0"
+       y="0"
+       width="1"
+       height="100"
+       fill="#A8A8A1"
+       id="rect476" />
+  </g>
+  <g
+     id="decoration-bottom"
+     transform="translate(264,0)">
+    <rect
+       x="0"
+       y="1"
+       width="100"
+       height="23"
+       fill="url(#g4)"
+       id="rect478" />
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="1"
+       fill="#A8A8A1"
+       id="rect479" />
+  </g>
+  <g
+     id="decoration-bottomleft"
+     transform="translate(384,0)">
+    <rect
+       id="rect2031"
+       width="16"
+       height="24"
+       x="0"
+       y="0"
+       style="stroke-width:7.35573;fill-opacity:1;fill:url(#radialGradient2032)" />
+    <rect
+       x="15"
+       y="0"
+       width="1"
+       height="1"
+       fill="#A8A8A1"
+       id="rect780" />
+  </g>
+  <g
+     id="decoration-bottomright"
+     transform="translate(420,0)">
+    <rect
+       id="rect2032"
+       width="16"
+       height="24"
+       x="0"
+       y="0"
+       style="fill-opacity:1;fill:url(#radialGradient2033)" />
+    <rect
+       x="0"
+       y="0"
+       width="1"
+       height="1"
+       fill="#A8A8A1"
+       id="rect1081" />
+  </g>
+  <g
+     id="decoration-center"
+     transform="translate(456,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#000"
+       fill-opacity="0.003"
+       id="rect1082" />
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#EDEDE8"
+       id="rect1083" />
+  </g>
+  <g
+     id="decoration-inactive-top"
+     transform="translate(576,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="12"
+       fill="url(#g5)"
+       id="rect1085" />
+    <rect
+       x="0"
+       y="12"
+       width="100"
+       height="4"
+       fill="#E2E2DC"
+       id="rect1086" />
+    <rect
+       x="0"
+       y="12"
+       width="100"
+       height="1"
+       fill="#C6C6BF"
+       id="rect1087" />
+  </g>
+  <g
+     id="decoration-inactive-topleft"
+     transform="translate(696,0)">
+    <rect
+       id="rect39"
+       width="16"
+       height="4"
+       x="696"
+       y="12"
+       transform="translate(-696)"
+       style="fill:url(#linearGradient41)" />
+    <rect
+       id="rect2033-2"
+       width="16"
+       height="12"
+       x="8.4421686e-08"
+       y="0"
+       style="fill:url(#radialGradient2034-8);fill-opacity:1;stroke-width:0.866025" />
+    <rect
+       x="15"
+       y="12"
+       width="1"
+       height="4"
+       fill="#C6C6BF"
+       id="rect1282" />
+  </g>
+  <g
+     id="decoration-inactive-topright"
+     transform="translate(732,0)">
+    <rect
+       id="rect41"
+       width="16"
+       height="4"
+       x="0"
+       y="12"
+       style="fill:url(#linearGradient43)" />
+    <rect
+       id="rect2033-2-5"
+       width="16"
+       height="12"
+       x="-16"
+       y="0"
+       style="fill:url(#radialGradient2034-8-2);fill-opacity:1;stroke-width:0.866025"
+       transform="scale(-1,1)" />
+    <rect
+       x="0"
+       y="12"
+       width="1"
+       height="4"
+       fill="#C6C6BF"
+       id="rect1477" />
+  </g>
+  <g
+     id="decoration-inactive-left"
+     transform="translate(768,0)">
+    <rect
+       x="0"
+       y="0"
+       width="15"
+       height="100"
+       fill="url(#g6)"
+       id="rect1479" />
+    <rect
+       x="15"
+       y="0"
+       width="1"
+       height="100"
+       fill="#C6C6BF"
+       id="rect1480" />
+  </g>
+  <g
+     id="decoration-inactive-right"
+     transform="translate(804,0)">
+    <rect
+       x="1"
+       y="0"
+       width="15"
+       height="100"
+       fill="url(#g7)"
+       id="rect1482" />
+    <rect
+       x="0"
+       y="0"
+       width="1"
+       height="100"
+       fill="#C6C6BF"
+       id="rect1483" />
+  </g>
+  <g
+     id="decoration-inactive-bottom"
+     transform="translate(840,0)">
+    <rect
+       x="0"
+       y="1"
+       width="100"
+       height="23"
+       fill="url(#g8)"
+       id="rect1485" />
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="1"
+       fill="#C6C6BF"
+       id="rect1486" />
+  </g>
+  <g
+     id="decoration-inactive-bottomleft"
+     transform="translate(960,0)">
+    <rect
+       id="rect2031-4"
+       width="16"
+       height="24"
+       x="0"
+       y="0"
+       style="fill:url(#radialGradient2032-6);fill-opacity:1;stroke-width:7.35573" />
+    <rect
+       x="15"
+       y="0"
+       width="1"
+       height="1"
+       fill="#C6C6BF"
+       id="rect1755" />
+  </g>
+  <g
+     id="decoration-inactive-bottomright"
+     transform="translate(996,0)">
+    <rect
+       id="rect2031-4-4"
+       width="16"
+       height="24"
+       x="-16"
+       y="0"
+       style="fill:url(#radialGradient2032-6-6);fill-opacity:1;stroke-width:7.35573"
+       transform="scale(-1,1)" />
+    <rect
+       x="0"
+       y="0"
+       width="1"
+       height="1"
+       fill="#C6C6BF"
+       id="rect2024" />
+  </g>
+  <g
+     id="decoration-inactive-center"
+     transform="translate(1032,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#000"
+       fill-opacity="0.003"
+       id="rect2025" />
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#E2E2DC"
+       id="rect2026" />
+  </g>
+  <g
+     id="decoration-maximized-center"
+     transform="translate(1152,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#000"
+       fill-opacity="0.003"
+       id="rect2027" />
+    <rect
+       width="100"
+       height="100"
+       fill="#EDEDE8"
+       id="rect2028" />
+  </g>
+  <g
+     id="decoration-maximized-inactive-center"
+     transform="translate(1272,0)">
+    <rect
+       x="0"
+       y="0"
+       width="100"
+       height="100"
+       fill="#000"
+       fill-opacity="0.003"
+       id="rect2029" />
+    <rect
+       width="100"
+       height="100"
+       fill="#E2E2DC"
+       id="rect2030" />
+  </g>
+</svg>

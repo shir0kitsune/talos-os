@@ -1,0 +1,83 @@
+#!/bin/bash
+# talos-login-theme light|dark|perlica-light|perlica-dark [ROOT] — оформление экрана входа Plasma Login Manager в стиле Talos OS.
+#
+# У Plasma Login Manager нет QML-тем, как у SDDM. Экран входа рисует сама Plasma от имени служебного
+# пользователя, поэтому его вид складывается из:
+#   * обоев: /etc/plasmalogin.conf.d/20-talos.conf (раздел [Greeter]; такой же файл-умолчание лежит в
+#     /usr/lib/plasmalogin/plasmalogin.conf.d/ из пакета, а /etc/plasmalogin.conf администратора главнее обоих);
+#   * цветовой схемы, Plasma-темы, иконок, шрифтов и глобальной темы: системные умолчания KDE
+#     /etc/xdg/kdeglobals и /etc/xdg/plasmarc (у служебного пользователя своих настроек нет, он берёт их отсюда).
+# Если в «Параметры системы → Экран входа» нажать «Применить настройки Plasma», они перекроют эти умолчания.
+# Вариант обоев Talos-Ridge или Talos-Perlica (светлый/тёмный) Plasma выбирает по цветовой схеме.
+# ROOT — корень системы (установщик передаёт корень новой системы), по умолчанию /.
+set -e
+mode=${1:-}; R=${2:-/}; R=${R%/}
+family=endfield; wallpaper=Talos-Ridge; accent=255,230,0
+case $mode in
+  light|day)  scheme=EndfieldLight; pth=talos-endfield;      icons=Talos-Endfield ;;
+  dark|night) scheme=EndfieldDark;  pth=talos-endfield-dark; icons=Talos-Endfield-Dark ;;
+  perlica-light|perlica-day) scheme=PerlicaLight; pth=talos-perlica; icons=Talos-Perlica; family=perlica; wallpaper=Talos-Perlica; accent=194,166,255 ;;
+  perlica-dark|perlica-night) scheme=PerlicaDark; pth=talos-perlica-dark; icons=Talos-Perlica-Dark; family=perlica; wallpaper=Talos-Perlica; accent=194,166,255 ;;
+  *) echo "usage: talos-login-theme light|dark|perlica-light|perlica-dark [ROOT]"; exit 1 ;;
+esac
+[[ $EUID -eq 0 ]] || exec sudo "$0" "$@"
+SRC="$R/usr/share/color-schemes/$scheme.colors"
+[[ -r $SRC ]] || { echo "talos-login-theme: нет $SRC"; exit 1; }
+
+mkdir -p "$R/etc/xdg" "$R/etc/plasmalogin.conf.d"
+backup() { [[ -f $1 && ! -f $1.talos-orig ]] && ! grep -q '^# Talos OS' "$1" && cp -p "$1" "$1.talos-orig"; return 0; }
+backup "$R/etc/xdg/kdeglobals"; backup "$R/etc/xdg/plasmarc"
+
+# kdeglobals: цвета схемы целиком (одного имени схемы мало — приложения читают группы [Colors:*]) + шрифты и тема
+{
+  echo "# Talos OS — системные умолчания KDE (экран входа и новые пользователи). Создано talos-login-theme $mode."
+  echo "# Исходный файл, если был, сохранён как kdeglobals.talos-orig."
+  cat "$SRC"
+  cat <<EOF
+
+[General]
+ColorScheme=$scheme
+AccentColor=$accent
+fixed=JetBrains Mono,10,-1,5,50,0,0,0,0,0
+font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=$icons
+
+[KDE]
+LookAndFeelPackage=org.talos.$family.desktop
+widgetStyle=Breeze
+EOF
+} > "$R/etc/xdg/kdeglobals.new"
+# группы, которые есть и в схеме, и выше ([General], [KDE]), остаются в нашем варианте (последнем)
+python3 - "$R/etc/xdg/kdeglobals.new" <<'PY'
+import sys, re
+p = sys.argv[1]; s = open(p).read()
+blocks = re.split(r'(?m)^(?=\[)', s); seen = {}; out = []
+for b in blocks:
+    m = re.match(r'\[([^\]]+)\]', b)
+    if m:
+        seen[m.group(1)] = len(out)
+    out.append(b)
+# если группа встречается дважды, оставляем последнюю (наши значения главнее значений из схемы)
+keep = set(seen.values())
+res = [b for i, b in enumerate(out) if not re.match(r'\[', b) or i in keep]
+open(p, "w").write("".join(res))
+PY
+mv "$R/etc/xdg/kdeglobals.new" "$R/etc/xdg/kdeglobals"
+printf '# Talos OS — создано talos-login-theme %s\n[Theme]\nname=%s\n' "$mode" "$pth" > "$R/etc/xdg/plasmarc"
+
+# обои экрана входа
+cat > "$R/etc/plasmalogin.conf.d/20-talos.conf" <<EOF
+# Talos OS — обои экрана входа. /etc/plasmalogin.conf администратора главнее этого файла.
+[Greeter]
+WallpaperPluginId=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/$wallpaper/
+EOF
+chmod 644 "$R/etc/xdg/kdeglobals" "$R/etc/xdg/plasmarc" "$R/etc/plasmalogin.conf.d/20-talos.conf"
+echo "Экран входа: $scheme, Plasma-тема $pth, иконки $icons, обои $wallpaper (виден после выхода из сеанса)"

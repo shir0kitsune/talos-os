@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Endministrator Onboarding
+Exec=/usr/bin/talos-onboarding --first-run
+TryExec=/usr/bin/talos-onboarding
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

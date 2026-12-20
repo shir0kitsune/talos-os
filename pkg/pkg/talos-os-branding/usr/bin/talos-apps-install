@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""talos-apps-install [--root ROOT] [--user USER] [--pending-out FILE] ПАКЕТ… — ставит приложения из каталога Talos.
+
+Запускается от root: установщиком (модуль Calamares talosapps, ROOT = корень новой системы) и приложением talos-apps.
+  * к каждому пакету добавляются его дополнительные пакеты из каталога (/usr/share/talos/apps.json);
+  * при необходимости включается multilib, а если пакетов нет в репозиториях Arch — подключается Chaotic-AUR;
+  * установка одной транзакцией, при сбое — по одному пакету: один недоступный пакет не ломает остальные;
+  * включаются службы и пользователь добавляется в группы, которые нужны приложению (docker, libvirt…);
+  * чего нет и в Chaotic-AUR (или нет сети) — пишется в список «отложенных» для paru:
+      --pending-out FILE, а по умолчанию ROOT/var/lib/talos/apps-pending.txt (его подхватит talos-firstrun);
+  * выбранные приложения дописываются в ROOT/var/lib/talos/user-apps.txt — talos-prune-live их не трогает.
+Строки «@@progress 0.42» — ход работы для установщика.
+"""
+import argparse, json, os, subprocess, sys
+
+CATALOG = os.environ.get("TALOS_APPS_CATALOG", "/usr/share/talos/apps.json")
+p = argparse.ArgumentParser()
+p.add_argument("--root", default="/")
+p.add_argument("--user", default=os.environ.get("SUDO_USER", ""))
+p.add_argument("--pending-out")
+p.add_argument("packages", nargs="*")
+a = p.parse_args()
+R = a.root.rstrip("/") or "/"
+
+def say(*m): print("[talos-apps]", *m, flush=True)
+def progress(x): print(f"@@progress {x:.2f}", flush=True)
+def path(rel): return os.path.join(R, rel.lstrip("/"))
+def run(cmd, quiet=False):
+    full = cmd if R == "/" else ["arch-chroot", R] + cmd
+    kw = dict(stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) if quiet else {}
+    return subprocess.run(full, **kw).returncode == 0
+def out(cmd):
+    full = cmd if R == "/" else ["arch-chroot", R] + cmd
+    r = subprocess.run(full, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+if os.geteuid() != 0:
+    os.execvp("sudo", ["sudo", sys.executable] + sys.argv)
+
+items = {}
+try:
+    for c in json.load(open(CATALOG, encoding="utf-8"))["categories"]:
+        for i in c["items"]: items[i["pkg"]] = i
+except Exception as e:
+    say("WARN: каталог не прочитан:", e)
+
+chosen = list(dict.fromkeys(x for x in a.packages if x))
+if not chosen:
+    say("ничего не выбрано"); sys.exit(0)
+want = list(dict.fromkeys(x for p_ in chosen for x in [p_] + items.get(p_, {}).get("extra", [])))
+say("выбрано приложений:", len(chosen), "пакетов с дополнениями:", len(want))
+
+def write_list(f, pkgs):
+    """Дописать пакеты в список f (путь на хосте), без повторов."""
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    old = open(f).read().split() if os.path.exists(f) else []
+    open(f, "w").write("\n".join(dict.fromkeys(old + list(pkgs))) + "\n")
+    return f
+
+def defer(pkgs, why):
+    if not pkgs: return
+    f = write_list(a.pending_out or path("/var/lib/talos/apps-pending.txt"), pkgs)
+    say(f"отложено ({why}): {' '.join(pkgs)} → {f}")
+
+write_list(path("/var/lib/talos/user-apps.txt"), want)
+progress(0.02)
+
+# --- репозитории ---
+conf = path("/etc/pacman.conf")
+txt = open(conf).read()
+if any(items.get(x, {}).get("multilib") for x in chosen) and "\n[multilib]" not in "\n" + txt:
+    say("включаю multilib")
+    with open(conf, "a") as f: f.write("\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n")
+
+say("обновляю базы пакетов")
+if not run(["pacman", "-Sy", "--noconfirm"]):
+    defer(want, "нет сети или зеркала недоступны")
+    sys.exit(0)
+progress(0.08)
+
+def available():
+    return set(out(["pacman", "-Slq"]).split())
+repo = available()
+missing = [x for x in want if x not in repo]
+if missing and "\n[chaotic-aur]" not in "\n" + open(conf).read():
+    say("нет в репозиториях Arch:", " ".join(missing), "— подключаю Chaotic-AUR")
+    if subprocess.run([os.environ.get("TALOS_CHAOTIC", "/usr/bin/talos-chaotic"), R]).returncode == 0:
+        repo = available()
+    else:
+        say("WARN: Chaotic-AUR не подключён")
+progress(0.15)
+
+todo = [x for x in want if x in repo]
+later = [x for x in want if x not in repo]
+
+# --- установка ---
+done, failed = [], []
+if todo:
+    say("устанавливаю:", " ".join(todo))
+    if run(["pacman", "-S", "--needed", "--noconfirm"] + todo):
+        done = todo[:]
+    else:
+        say("общая установка не удалась — ставлю по одному")
+        for n, x in enumerate(todo, 1):
+            (done if run(["pacman", "-S", "--needed", "--noconfirm", x]) else failed).append(x)
+            progress(0.15 + 0.75 * n / len(todo))
+progress(0.92)
+if failed: say("не установлены:", " ".join(failed))
+defer(later + failed, "нет в репозиториях или не установилось — повторит paru")
+
+# --- службы и группы ---
+inst = set(out(["pacman", "-Qq"]).split())
+for x in chosen:
+    i = items.get(x, {})
+    if x not in inst: continue
+    for s in i.get("services", []):
+        if run(["systemctl", "enable", s], quiet=True): say("служба включена:", s)
+    for g in i.get("groups", []):
+        if a.user and a.user != "root" and run(["usermod", "-aG", g, a.user], quiet=True):
+            say(f"пользователь {a.user} добавлен в группу {g} (действует после повторного входа)")
+progress(1.0)
+say(f"готово: установлено {len(done)}, отложено {len(later) + len(failed)}")

@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [ { "Name": "Talos OS" } ],
+        "Category": "System Information",
+        "Description": "CPU, memory, network, disk and temperature in the Talos OS industrial HUD style",
+        "Description[ru]": "Процессор, память, сеть, диск и температура в индустриальном HUD-стиле Talos OS",
+        "FormFactors": [ "desktop", "panel" ],
+        "Icon": "utilities-system-monitor",
+        "Id": "org.talos.sysmon",
+        "License": "GPL-3.0-or-later",
+        "Name": "Talos System Monitor",
+        "Name[ru]": "Мониторинг Talos",
+        "Version": "0.3.3"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
