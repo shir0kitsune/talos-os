@@ -35,7 +35,7 @@ package() {
   cp -r "$s"/grub/talos                 "$pkgdir/usr/share/grub/themes/talos"
   cp -r "$s"/sounds/.                   "$pkgdir/usr/share/sounds/"
   cp -r "$s"/icons/.                    "$pkgdir/usr/share/icons/"
-  cp "$s"/pixmaps/*.png                 "$pkgdir/usr/share/pixmaps/"
+  cp "$s"/pixmaps/*                     "$pkgdir/usr/share/pixmaps/"
   cp "$s"/konsole/*                     "$pkgdir/usr/share/konsole/"
   cp -a "$s"/skel/.                     "$pkgdir/etc/skel/"          # без .bashrc: он принадлежит пакету bash
   cp -r "$s"/share/talos/.              "$pkgdir/usr/share/talos/"
