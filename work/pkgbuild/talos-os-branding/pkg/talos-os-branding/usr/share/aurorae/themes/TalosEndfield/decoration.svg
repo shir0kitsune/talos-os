@@ -21,15 +21,15 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="5.6568543"
-     inkscape:cx="689.95944"
-     inkscape:cy="36.415999"
+     inkscape:zoom="1"
+     inkscape:cx="882.49999"
+     inkscape:cy="0.99999999"
      inkscape:window-width="1536"
      inkscape:window-height="788"
      inkscape:window-x="0"
      inkscape:window-y="0"
      inkscape:window-maximized="1"
-     inkscape:current-layer="decoration-inactive-topright" />
+     inkscape:current-layer="svg2030" />
   <defs
      id="defs32">
     <linearGradient
@@ -407,14 +407,6 @@
        x="0"
        y="0"
        width="100"
-       height="16"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect32" />
-    <rect
-       x="0"
-       y="0"
-       width="100"
        height="12"
        fill="url(#g1)"
        id="rect33" />
@@ -483,14 +475,6 @@
     <rect
        x="0"
        y="0"
-       width="16"
-       height="100"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect471" />
-    <rect
-       x="0"
-       y="0"
        width="15"
        height="100"
        fill="url(#g2)"
@@ -506,14 +490,6 @@
   <g
      id="decoration-right"
      transform="translate(228,0)">
-    <rect
-       x="0"
-       y="0"
-       width="16"
-       height="100"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect474" />
     <rect
        x="1"
        y="0"
@@ -532,14 +508,6 @@
   <g
      id="decoration-bottom"
      transform="translate(264,0)">
-    <rect
-       x="0"
-       y="0"
-       width="100"
-       height="24"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect477" />
     <rect
        x="0"
        y="1"
@@ -613,14 +581,6 @@
   <g
      id="decoration-inactive-top"
      transform="translate(576,0)">
-    <rect
-       x="0"
-       y="0"
-       width="100"
-       height="16"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect1084" />
     <rect
        x="0"
        y="0"
@@ -701,14 +661,6 @@
     <rect
        x="0"
        y="0"
-       width="16"
-       height="100"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect1478" />
-    <rect
-       x="0"
-       y="0"
        width="15"
        height="100"
        fill="url(#g6)"
@@ -724,14 +676,6 @@
   <g
      id="decoration-inactive-right"
      transform="translate(804,0)">
-    <rect
-       x="0"
-       y="0"
-       width="16"
-       height="100"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect1481" />
     <rect
        x="1"
        y="0"
@@ -750,14 +694,6 @@
   <g
      id="decoration-inactive-bottom"
      transform="translate(840,0)">
-    <rect
-       x="0"
-       y="0"
-       width="100"
-       height="24"
-       fill="#000"
-       fill-opacity="0.003"
-       id="rect1484" />
     <rect
        x="0"
        y="1"

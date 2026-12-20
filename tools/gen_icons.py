@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""Тема иконок Talos-Endfield (светлая) и Talos-Endfield-Dark: контурные значки со срезанными углами
-и жёлтой сигнальной меткой. Покрывает всё, что видно чаще всего, чтобы не было мешанины с цветным Breeze:
-  apps        — приложения KDE и Talos, общие (терминал, файлы, браузер, калькулятор…)
-  categories  — все категории меню приложений
-  places      — папки и места
-  devices     — диски, носители, компьютер, периферия
-  mimetypes   — ~45 типов файлов (+ синонимы MIME-имён)
-Не рисуются: значки чужих приложений с логотипами (Firefox, Steam…) — это их товарные знаки, и
-монохромные значки действий/состояний Breeze (кнопки панелей, трей) — они и так в одном стиле с темой.
-SVG используют классы ColorScheme-Text / ColorScheme-Highlight: KDE перекрашивает контур в цвет текста
-схемы, метку — в цвет акцента. Запуск: python3 tools/gen_icons.py (без зависимостей)."""
+"""Talos icons for Plasma. Endfield uses industrial plates and yellow crates.
+Perlica keeps the original outlined renderer and applies its own overrides.
+Both sets share aliases, accessibility symbols and the 22 px status grid."""
+from endfield_icons import Endfield, FOLDER_MARKS
+from gen_kde_apps import install as install_kde
 import os, shutil
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ICONS = os.path.join(ROOT, "pkg", "data", "icons")
@@ -240,7 +234,7 @@ def LOGO(): return icon('<polygon points="8,22 22,8 56,8 56,42 42,56 8,56"/>', '
 # ================================================================ места
 def folder(inner="", acc="", fill=""):
     return icon('<path d="M6 14 h20 l6 6 h26 v34 h-52 z"/>' + inner, '<rect x="6" y="14" width="20" height="5"/>' + acc, fill)
-def make_places():
+def make_places(icon=icon, folder=folder):
     trash = '<line x1="14" y1="19" x2="50" y2="19"/><polyline points="26,19 26,12 38,12 38,19"/><path d="M18 19 l3 36 h22 l3 -36"/>'
     return {
      ("folder", "inode-directory"): folder(),
@@ -272,7 +266,7 @@ def make_places():
     }
 
 # ================================================================ устройства
-def make_devices():
+def make_devices(icon=icon):
     return {
      ("drive-harddisk", "drive-harddisk-root", "drive-multidisk"): icon(
         '<polygon points="10,14 54,14 54,46 48,52 10,52"/><circle cx="32" cy="31" r="10"/><line x1="32" y1="31" x2="44" y2="44"/>',
@@ -317,7 +311,7 @@ def lines(n=3, y0=28, x0=19, x1=45, step=7, last=None):
         out += f'<line x1="{x0}" y1="{y0 + i * step}" x2="{xe}" y2="{y0 + i * step}"/>'
     return out
 
-def make_mimetypes():
+def make_mimetypes(doc=doc):
     code = doc('<polyline points="26,32 19,39 26,46"/><polyline points="38,32 45,39 38,46"/>')
     return {
      ("text-plain", "text-x-generic", "text-x-log", "text-x-readme", "text-x-changelog", "text-x-copying", "text-x-authors"):
@@ -628,33 +622,53 @@ CTX = {"apps": "Applications", "categories": "Applications", "places": "Places",
 
 def build(name, ink, acc, inherits, title):
     set_style(ink, acc)
+    style = Endfield(name.endswith("-Dark")) if name in VARIANTS else None
+    def glyph(key):
+        return style.app(key, G[key]) if style else ga(key)
     TH = os.path.join(ICONS, name)
     shutil.rmtree(TH, ignore_errors=True)
     count = 0
     def w(ctx, n, s):
         nonlocal count
         p = os.path.join(TH, ctx, "scalable", n + ".svg"); os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "w").write(s); count += 1
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(s)
+        count += 1
     for g, names in APPS.items():
-        for n in names: w("apps", n, ga(g))
+        for n in names: w("apps", n, glyph(g))
     for g, names in CATS.items():
-        for n in names: w("categories", n, ga(g))
+        for n in names: w("categories", n, glyph(g))
     for g, names in SETTINGS.items():
-        for n in names: w("apps", n, ga(g))
+        for n in names: w("apps", n, glyph(g))
     # аватар по умолчанию: без плитки и рамки — KDE сам обрезает аватар кругом и рисует круглую рамку;
     # силуэт в центре, целиком внутри вписанного круга
     avatar = icon("", '<rect x="27" y="44" width="10" height="4"/>',
                   '<rect x="24" y="15" width="16" height="16"/><polygon points="14,52 18,40 24,36 40,36 46,40 50,52"/>')
     for n in ("user-identity", "avatar-default", "user-avatar", "user-default-avatar"):
-        w("apps", n, avatar)
+        w("apps", n, style.avatar() if style else avatar)
+    logo = style.logo() if style else LOGO()
     for n in ("talos-os", "start-here-kde-plasma", "start-here-kde", "start-here", "distributor-logo", "distributor-logo-archlinux"):
-        w("apps", n, LOGO())
-    for ctx, table in (("places", make_places()), ("devices", make_devices()), ("mimetypes", make_mimetypes())):
+        w("apps", n, logo)
+    if style:
+        w("apps", "talos-onboarding", logo)
+        places = make_places(style.device, lambda *args: style.folder("", *args))
+        devices = make_devices(style.device)
+        docs = make_mimetypes(style.doc)
+    else:
+        places, devices, docs = make_places(), make_devices(), make_mimetypes()
+    for ctx, table in (("places", places), ("devices", devices), ("mimetypes", docs)):
         for names, s in table.items():
-            for n in names: w("mimetypes" if n == "inode-directory" else ctx, n, s)
+            if style and ctx == "places" and names[0] in FOLDER_MARKS:
+                s = style.folder(names[0])
+            if style and ctx in ("places", "devices"):
+                s = style.hardware(names[0], s)
+            for n in names:
+                w("mimetypes" if n == "inode-directory" else ctx, n, s)
     for n, txt in {**make_status(), **make_status_extra(), **make_weather()}.items():
         p = os.path.join(TH, "status", "22", n + ".svg"); os.makedirs(os.path.dirname(p), exist_ok=True)
-        open(p, "w").write(txt); count += 1
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(txt)
+        count += 1
     dirs = [f"{c}/scalable" for c in ("apps", "categories", "places", "devices", "mimetypes")] + ["status/22"]
     idx = (f"[Icon Theme]\nName={title}\nComment=Outlined industrial icons with a signal-yellow accent\nInherits={inherits}\n"
            "# значки Breeze перекрашиваются под фон (вход, выход, блокировка) только при FollowsColorScheme=true\n"
@@ -664,12 +678,18 @@ def build(name, ink, acc, inherits, title):
             idx += f"[{d}]\nSize=22\nMinSize=16\nMaxSize=256\nType=Scalable\nContext=Status\n\n"
         else:
             idx += f"[{d}]\nSize=64\nMinSize=8\nMaxSize=512\nType=Scalable\nContext={CTX[d.split('/')[0]]}\n\n"
-    open(os.path.join(TH, "index.theme"), "w").write(idx)
-    return count
+    if style:
+        idx = idx.replace("Outlined industrial icons with a signal-yellow accent",
+                          "Endfield · Graphite panels and signal-yellow cargo folders")
+    with open(os.path.join(TH, "index.theme"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(idx)
+    if style:
+        install_kde(TH, False, style.dark)
+    return sum(len(files) for _, _, files in os.walk(TH)) - 1
 
 if __name__ == "__main__":
     for name, (ink, acc, inh, title) in VARIANTS.items():
         print(name, "файлов:", build(name, ink, acc, inh, title))
-    set_style(*VARIANTS["Talos-Endfield"][:2])     # логотип для hicolor (os-release LOGO=talos-os)
     HI = os.path.join(ICONS, "hicolor", "scalable", "apps"); os.makedirs(HI, exist_ok=True)
-    open(os.path.join(HI, "talos-os.svg"), "w").write(LOGO())
+    with open(os.path.join(HI, "talos-os.svg"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(Endfield(False).logo())

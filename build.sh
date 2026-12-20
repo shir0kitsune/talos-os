@@ -1,5 +1,5 @@
 #!/bin/bash
-# Talos OS 0.2.5 — сборка ISO. Запускать на Arch Linux под ОБЫЧНЫМ пользователем (sudo спросит сам).
+# Talos OS 0.3.3 — сборка ISO. Запускать на Arch Linux под ОБЫЧНЫМ пользователем (sudo спросит сам).
 #   ./build.sh                 полная сборка с Calamares
 #   ./build.sh --no-aur        без Calamares (установка через archinstall)
 #   ./build.sh --refresh-aur   заново скачать PKGBUILD пакетов из AUR (calamares, reflector-simple, paru-bin, octopi-git)
@@ -36,7 +36,7 @@ RELENG=/usr/share/archiso/configs/releng
 if (( REGEN )); then
   echo "    перегенерация ресурсов"
   sudo pacman -S --needed --noconfirm python-pillow python-numpy ffmpeg
-  for g in gen_assets gen_plasmatheme gen_wallpapers gen_aurorae gen_icons gen_sounds gen_calamares gen_installmode gen_boot; do
+  for g in gen_assets gen_plasmatheme gen_wallpapers gen_aurorae gen_icons gen_sounds gen_calamares gen_installmode gen_boot gen_perlica; do
     python3 "tools/$g.py"
   done
 fi
@@ -180,7 +180,7 @@ sed -i -E \
   -e 's|^iso_label=.*|iso_label="TALOS_$(date +%Y%m)"|' \
   -e 's|^iso_publisher=.*|iso_publisher="Talos OS (fan project) <https://archlinux.org>"|' \
   -e 's|^iso_application=.*|iso_application="Talos OS Live/Install Medium"|' \
-  -e 's|^iso_version=.*|iso_version="0.2.5"|' \
+  -e 's|^iso_version=.*|iso_version="0.3.3"|' \
   "$P/profiledef.sh"
 perms='  ["/etc/sudoers.d"]="0:0:750"\n  ["/etc/sudoers.d/talos-live"]="0:0:440"'
 (( AUR )) && perms+='\n  ["/etc/skel/Desktop/install-talos-os.desktop"]="0:0:755"'

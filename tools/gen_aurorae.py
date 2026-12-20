@@ -244,7 +244,7 @@ Name={v['name']}
 Comment={v['desc']}
 X-KDE-PluginInfo-Name={tid}
 X-KDE-PluginInfo-Author=Talos OS
-X-KDE-PluginInfo-Version=0.2.5
+X-KDE-PluginInfo-Version=0.3.3
 X-KDE-PluginInfo-License=GPL-3.0-or-later
 X-KDE-PluginInfo-Website=https://archlinux.org
 """)

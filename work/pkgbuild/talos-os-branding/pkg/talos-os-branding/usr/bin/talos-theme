@@ -1,49 +1,82 @@
 #!/bin/bash
-# talos-theme light|dark — переключение смен Day / Night целиком (KDE, иконки, Plasma-тема, обои, вход)
+# Совместим с talos-theme light|dark из org.talos.shift.
+set -eu
+usage() { echo 'talos-theme light|dark [perlica|endfield [wallpaper|keep]]' >&2; exit 2; }
+(( $# >= 1 && $# <= 3 )) || usage
 case "$1" in
-  light|day)  scheme=EndfieldLight; pth=talos-endfield;      wpold=TalosII-Day;   deco=TalosEndfield;     icons=Talos-Endfield;      login=light; konsole=Talos.profile ;;
-  dark|night) scheme=EndfieldDark;  pth=talos-endfield-dark; wpold=TalosII-Night; deco=TalosEndfieldDark; icons=Talos-Endfield-Dark; login=dark;  konsole=TalosDark.profile ;;
-  *) echo "usage: talos-theme light|dark"; exit 1 ;;
+  light|day) shift_name=light; old_wp=TalosII-Day ;;
+  dark|night) shift_name=dark; old_wp=TalosII-Night ;;
+  *) usage ;;
 esac
-plasma-apply-colorscheme "$scheme"
-plasma-apply-desktoptheme "$pth"
-# Обои: пакеты 0.2.5 (Talos-*) содержат светлый и тёмный вариант — Plasma выбирает его по схеме, их просто
-# переприменяем; старые TalosII-Day/Night меняются парой; чужие обои пользователя не трогаем.
-rc="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
-cur=$(grep -oP '^Image=file:///usr/share/wallpapers/\K[^/]+' "$rc" 2>/dev/null | head -1)
-custom=$(grep -c '^Image=' "$rc" 2>/dev/null)
-if [[ -n $cur && -d /usr/share/wallpapers/$cur/contents/images_dark ]]; then wp=$cur
-elif [[ $cur == TalosII-* ]]; then wp=$wpold
-elif [[ -z $cur && ${custom:-0} -gt 0 ]]; then wp=
-else wp=Talos-Ridge; fi
-[[ -n $wp ]] && plasma-apply-wallpaperimage "/usr/share/wallpapers/$wp"
-
-# Тема иконок: светлая наследует breeze, тёмная — breeze-dark (иначе недоопределённые иконки остаются светлыми)
+if (( $# == 1 )); then
+  status=$(talos-mood status)
+  mood=${status%% *}
+  policy=auto
+else
+  mood=$2
+  policy=${3:-wallpaper}
+  [[ $policy == keep || $policy == wallpaper ]] || usage
+fi
+case "$mood-$shift_name" in
+  endfield-light) scheme=EndfieldLight; pth=talos-endfield; deco=TalosEndfield; icons=Talos-Endfield; konsole=Talos.profile ;;
+  endfield-dark) scheme=EndfieldDark; pth=talos-endfield-dark; deco=TalosEndfieldDark; icons=Talos-Endfield-Dark; konsole=TalosDark.profile ;;
+  perlica-light) scheme=PerlicaLight; pth=talos-perlica; deco=TalosPerlica; icons=Talos-Perlica; konsole=PerlicaLight.profile ;;
+  perlica-dark) scheme=PerlicaDark; pth=talos-perlica-dark; deco=TalosPerlicaDark; icons=Talos-Perlica-Dark; konsole=PerlicaDark.profile ;;
+  *) usage ;;
+esac
+if [[ $mood == perlica ]]; then
+  wp=Talos-Perlica; cursor=Talos-Perlica-Cursors; accent='#C2A6FF'; login=perlica-$shift_name
+else
+  wp=Talos-Ridge; cursor=breeze_cursors; accent='#FFE600'; login=$shift_name
+fi
+# При обычной смене Plasma сама подхватит images_dark. Не заменяем чужие обои
+# и разные картинки на разных мониторах. Старые одиночные TalosII меняем парой.
+if [[ $policy == auto ]]; then
+  rc="${XDG_CONFIG_HOME:-$HOME/.config}/plasma-org.kde.plasma.desktop-appletsrc"
+  wp=
+  if [[ -r $rc ]] && grep -Eq '^Image=file:///usr/share/wallpapers/TalosII-(Day|Night)/?$' "$rc" &&
+     ! grep '^Image=' "$rc" | grep -qvE '^Image=file:///usr/share/wallpapers/TalosII-(Day|Night)/?$'; then
+    wp=$old_wp
+  fi
+elif [[ $policy == keep ]]; then
+  wp=
+fi
+apply() {
+  "$@" || { echo "Не удалось выполнить $*" >&2; exit 1; }
+}
+apply plasma-apply-colorscheme "$scheme"
+apply plasma-apply-colorscheme --accent-color "$accent"
+apply plasma-apply-desktoptheme "$pth"
+# KDE также возвращает ненулевой код при необходимости перезапуска сеанса.
+if ! plasma-apply-cursortheme "$cursor"; then
+  if [[ $(kreadconfig6 --file kcminputrc --group Mouse --key cursorTheme) != "$cursor" ]]; then
+    echo "Не удалось установить курсор $cursor" >&2
+    exit 1
+  fi
+  echo "Курсор сохранён. Перезапустите сеанс Plasma."
+fi
+if [[ -n $wp ]]; then
+  apply plasma-apply-wallpaperimage "/usr/share/wallpapers/$wp"
+  apply kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image "file:///usr/share/wallpapers/$wp/"
+fi
 set_icons() {
-  local t=$1 c
+  local c g
   for c in /usr/lib/plasma-changeicons /usr/lib/*/libexec/plasma-changeicons /usr/libexec/plasma-changeicons; do
-    [[ -x $c ]] && { "$c" "$t" >/dev/null 2>&1 && return 0; }
+    if [[ -x $c ]] && "$c" "$icons"; then return 0; fi
   done
-  local kw; kw=$(command -v kwriteconfig6 || command -v kwriteconfig5) || return 1
-  "$kw" --file kdeglobals --group Icons --key Theme "$t"
-  rm -f "${XDG_CACHE_HOME:-$HOME/.cache}"/icon-cache.kcache 2>/dev/null
-  # сообщаем запущенным приложениям: группы значков 0..6 изменились (KIconLoader::emitChange)
-  local g; for g in 0 1 2 3 4 5 6; do
-    dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:$g 2>/dev/null
+  apply kwriteconfig6 --file kdeglobals --group Icons --key Theme "$icons"
+  rm -f "${XDG_CACHE_HOME:-$HOME/.cache}"/icon-cache.kcache 2>/dev/null || :
+  for g in 0 1 2 3 4 5 6; do
+    dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:$g 2>/dev/null || :
   done
 }
-set_icons "$icons" || echo "WARN: не удалось сменить тему иконок на $icons"
-
-# Декорация окон KWin (Aurorae) в тон схеме; KWin перечитывает настройки без перезапуска
-if kw=$(command -v kwriteconfig6 || command -v kwriteconfig5); then
-  "$kw" --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
-  "$kw" --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$deco"
-  dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig 2>/dev/null
-  dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure 2>/dev/null
-fi
-
-# Konsole: профиль с подходящей схемой (уже открытые окна не меняются)
-kw=$(command -v kwriteconfig6 || command -v kwriteconfig5) && "$kw" --file konsolerc --group "Desktop Entry" --key DefaultProfile "$konsole"
-
-echo "Applied: $scheme / $pth / окна $deco / icons $icons"
-echo "Экран входа в тон (нужен пароль администратора):  sudo talos-login-theme $login"
+set_icons
+apply kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+apply kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$deco"
+dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig 2>/dev/null || :
+dbus-send --session --dest=org.kde.KWin --type=method_call /KWin org.kde.KWin.reconfigure 2>/dev/null || :
+apply kwriteconfig6 --file ksplashrc --group KSplash --key Theme "org.talos.$mood.desktop"
+apply kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage "org.talos.$mood.desktop"
+apply kwriteconfig6 --file konsolerc --group 'Desktop Entry' --key DefaultProfile "$konsole"
+echo "Применено: $scheme · $icons · $cursor"
+echo "Экран входа можно изменить отдельно: sudo talos-login-theme $login"

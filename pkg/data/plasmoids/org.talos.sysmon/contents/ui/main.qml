@@ -13,7 +13,7 @@ import org.kde.ksysguard.sensors as Sensors
 PlasmoidItem {
     id: root
 
-    readonly property color accent: "#FFE600"
+    readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color warn: "#E5484D"
     readonly property color dim: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.55)
     readonly property string mono: "JetBrains Mono"

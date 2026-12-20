@@ -22,7 +22,7 @@ say()  { printf '\e[1;33m▌\e[0m %s\n' "$*"; }
 warn() { printf '\e[1;31m!!\e[0m %s\n' "$*" >&2; }
 
 command -v lspci >/dev/null || { warn "нужен lspci (пакет pciutils)"; exit 1; }
-GPUS=$(lspci -nn | grep -Ei 'vga compatible|3d controller|display controller')
+GPUS=$(LC_ALL=C lspci -nn | grep -Ei 'vga compatible|3d controller|display controller')
 [[ -n $GPUS ]] || { warn "видеокарты не найдены"; exit 0; }
 
 HAS_NV=0; HAS_AMD=0; HAS_INTEL=0; NV_OPEN=0; COUNT=0

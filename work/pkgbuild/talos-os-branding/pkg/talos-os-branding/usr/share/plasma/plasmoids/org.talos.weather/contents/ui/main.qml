@@ -11,7 +11,7 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
-    readonly property color accent: "#FFE600"
+    readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color dim: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.55)
     readonly property bool night: (0.299 * Kirigami.Theme.backgroundColor.r + 0.587 * Kirigami.Theme.backgroundColor.g
                                    + 0.114 * Kirigami.Theme.backgroundColor.b) < 0.5

@@ -6,7 +6,9 @@ font=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
 menuFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
 smallestReadableFont=IBM Plex Sans,8,-1,5,50,0,0,0,0,0
 toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
-activeFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
+
+[kdeglobals][WM]
+activeFont=Oswald,11,-1,5,57,0,0,0,0,0
 
 [kdeglobals][KDE]
 widgetStyle=Breeze

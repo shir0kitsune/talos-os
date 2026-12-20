@@ -58,6 +58,10 @@ htop
 man-db
 # --- брендинг (собирается из pkg/ в локальный репозиторий) ---
 talos-os-branding
+pyside6
+snapper
+polkit
+sudo
 # --- загрузчик и ФС (нужны Calamares для установки) ---
 grub
 efibootmgr

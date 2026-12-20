@@ -1,11 +1,11 @@
 # Maintainer: Talos OS (fan project — not affiliated with Hypergryph / Gryphline)
 pkgname=talos-os-branding
-pkgver=0.2.5
+pkgver=0.3.7
 pkgrel=1
-pkgdesc='Endfield-inspired industrial theme for KDE Plasma: colors, Plasma/KWin themes, icons, sounds, login screen, Plymouth, GRUB'
+pkgdesc='Talos OS · Perlica and Endfield for Plasma, Endministrator Onboarding, colors, Plasma/KWin themes, icons, sounds, login screen, Plymouth, GRUB'
 arch=('any')
-license=('GPL-3.0-or-later')
-depends=('plasma-desktop' 'plasma-login-manager' 'breeze' 'breeze-icons' 'konsole' 'kdialog' 'python' 'pciutils' 'gnupg' 'archlinux-keyring'
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('pyside6' 'qt6-declarative' 'qt6-svg' 'snapper' 'btrfs-progs' 'polkit' 'sudo' 'util-linux' 'plasma-desktop' 'plasma-login-manager' 'breeze' 'breeze-icons' 'konsole' 'kdialog' 'python' 'pciutils' 'gnupg' 'archlinux-keyring'
          'zsh' 'zsh-completions' 'zsh-autosuggestions' 'zsh-syntax-highlighting' 'zsh-history-substring-search'
          'libksysguard' 'plasma5support' 'zram-generator' 'ocean-sound-theme' 'ttf-ibm-plex' 'ttf-jetbrains-mono' 'noto-fonts' 'noto-fonts-cjk' 'noto-fonts-emoji')
 backup=('etc/talos/weather.conf')
@@ -22,6 +22,8 @@ package() {
              "$pkgdir"/usr/share/aurorae/themes "$pkgdir"/usr/share/{plymouth/themes,grub/themes,sounds,icons} \
              "$pkgdir"/etc/skel "$pkgdir"/etc/xdg/autostart "$pkgdir"/usr/bin "$pkgdir"/usr/lib/systemd/system
 
+  install -Dm644 "$s/fonts/Oswald-VF.ttf" "$pkgdir/usr/share/fonts/TTF/Talos-Oswald-VF.ttf"
+  install -Dm644 "$s/fonts/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/Oswald-OFL.txt"
   cp -r "$s"/color-schemes/.            "$pkgdir/usr/share/color-schemes/"
   cp -r "$s"/plasma/desktoptheme/.      "$pkgdir/usr/share/plasma/desktoptheme/"
   cp -r "$s"/plasma/look-and-feel/.     "$pkgdir/usr/share/plasma/look-and-feel/"

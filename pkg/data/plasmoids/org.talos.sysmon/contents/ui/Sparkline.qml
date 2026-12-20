@@ -6,7 +6,7 @@ Item {
     id: spark
     property var history: []        // массив чисел 0..100
     property int count: 48
-    property color accent: "#FFE600"
+    property color accent: Kirigami.Theme.highlightColor
 
     Rectangle {                     // базовая линия
         anchors { left: parent.left; right: parent.right; bottom: parent.bottom }

@@ -7,7 +7,7 @@ Row {
     property real value: 0          // 0..100
     property int segments: 24
     property real warnAt: 85
-    property color accent: "#FFE600"
+    property color accent: Kirigami.Theme.highlightColor
     property color warn: "#E5484D"
     spacing: 2
     height: Kirigami.Units.smallSpacing * 2

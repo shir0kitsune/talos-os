@@ -17,7 +17,7 @@ Rectangle {
     Column {
         anchors.centerIn: parent
         spacing: 18
-        Text { text: "TALOS OS"; font.family: "JetBrains Mono, DejaVu Sans Mono, monospace"; font.pixelSize: 54; font.bold: true; color: "#E8E8E3"
+        Text { text: "TALOS OS"; font.family: "Oswald"; font.letterSpacing: 3; font.pixelSize: 54; font.bold: true; color: "#E8E8E3"
                anchors.horizontalCenter: parent.horizontalCenter }
         Text { text: "ENDFIELD INDUSTRIES  //  AIC BOOTSTRAP"; font.family: "JetBrains Mono, DejaVu Sans Mono, monospace"; font.pixelSize: 13; color: "#6E6E6B"
                anchors.horizontalCenter: parent.horizontalCenter }

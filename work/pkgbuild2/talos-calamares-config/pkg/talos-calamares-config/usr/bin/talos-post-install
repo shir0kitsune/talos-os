@@ -85,7 +85,7 @@ arch-chroot "$R" systemctl enable NetworkManager.service bluetooth.service syste
 
 say "branding"
 # экран входа Plasma Login Manager: цвета, Plasma-тема, иконки, шрифты, обои Talos
-/usr/bin/talos-login-theme light "$R" || say "WARN: оформление экрана входа не применено (позже: sudo talos-login-theme light)"
+/usr/bin/talos-login-theme perlica-light "$R" || say "WARN: оформление экрана входа не применено (позже: sudo talos-login-theme perlica-light)"
 arch-chroot "$R" /usr/bin/talos-apply-osrelease || true
 arch-chroot "$R" plymouth-set-default-theme talos 2>/dev/null || true
 G="$R"/etc/default/grub

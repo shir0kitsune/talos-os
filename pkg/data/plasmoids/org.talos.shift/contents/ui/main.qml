@@ -2,6 +2,7 @@
 // DAY SHIFT / NIGHT SHIFT меняет всю тему (схему, Plasma-тему, окна, иконки) через talos-theme.
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PC3
@@ -11,7 +12,7 @@ import org.kde.kirigami as Kirigami
 PlasmoidItem {
     id: root
 
-    readonly property color accent: "#FFE600"
+    readonly property color accent: Kirigami.Theme.highlightColor
     readonly property color dim: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.55)
     readonly property string mono: "JetBrains Mono"
     // ночная смена = тёмная схема: определяем по яркости фона темы
@@ -51,7 +52,10 @@ PlasmoidItem {
     P5Support.DataSource {
         id: exec
         engine: "executable"
-        onNewData: (source, data) => { disconnectSource(source); root.switching = false }
+        onNewData: (source, data) => {
+            disconnectSource(source)
+            if (source.startsWith("talos-theme ")) root.switching = false
+        }
     }
     function setShift(dark) {
         if (root.switching) return
@@ -84,7 +88,7 @@ PlasmoidItem {
                 Rectangle { width: 4; Layout.fillHeight: true; color: root.accent }
                 PC3.Label {
                     text: (root.night ? "NIGHT" : "DAY") + " SHIFT // " + root.dateText(root.now)
-                    font.family: root.mono; font.bold: true; font.letterSpacing: 1
+                    font.family: "Oswald"; font.pixelSize: 17; font.weight: Font.Medium; font.letterSpacing: 1
                 }
                 Item { Layout.fillWidth: true }
                 PC3.Label {
@@ -192,6 +196,14 @@ PlasmoidItem {
                     enabled: !root.switching
                     onClicked: root.setShift(true)
                     Layout.fillWidth: true
+                }
+                PC3.Button {
+                    icon.name: "talos-onboarding"
+                    Accessible.name: "Оформление Talos OS"
+                    QQC2.ToolTip.text: "Endministrator Onboarding"
+                    QQC2.ToolTip.visible: hovered
+                    enabled: !root.switching
+                    onClicked: exec.connectSource("talos-onboarding")
                 }
             }
         }
