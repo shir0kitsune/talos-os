@@ -1,5 +1,5 @@
 #!/bin/bash
-# Talos OS 0.3.3 — сборка ISO. Запускать на Arch Linux под ОБЫЧНЫМ пользователем (sudo спросит сам).
+# Talos OS 0.3.7 — сборка ISO. Запускать на Arch Linux под ОБЫЧНЫМ пользователем (sudo спросит сам).
 #   ./build.sh                 полная сборка с Calamares
 #   ./build.sh --no-aur        без Calamares (установка через archinstall)
 #   ./build.sh --refresh-aur   заново скачать PKGBUILD пакетов из AUR (calamares, reflector-simple, paru-bin, octopi-git)
@@ -180,7 +180,7 @@ sed -i -E \
   -e 's|^iso_label=.*|iso_label="TALOS_$(date +%Y%m)"|' \
   -e 's|^iso_publisher=.*|iso_publisher="Talos OS (fan project) <https://archlinux.org>"|' \
   -e 's|^iso_application=.*|iso_application="Talos OS Live/Install Medium"|' \
-  -e 's|^iso_version=.*|iso_version="0.3.3"|' \
+  -e 's|^iso_version=.*|iso_version="0.3.7"|' \
   "$P/profiledef.sh"
 perms='  ["/etc/sudoers.d"]="0:0:750"\n  ["/etc/sudoers.d/talos-live"]="0:0:440"'
 (( AUR )) && perms+='\n  ["/etc/skel/Desktop/install-talos-os.desktop"]="0:0:755"'
