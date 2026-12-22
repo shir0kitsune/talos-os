@@ -13,6 +13,7 @@
      "title": "Кодеки GStreamer",
      "desc": "видео и аудио во всех KDE-приложениях",
      "extra": [
+      "gst-plugins-base",
       "gst-plugins-good",
       "gst-plugins-bad",
       "gst-plugins-ugly"
@@ -23,7 +24,8 @@
      "title": "VLC",
      "desc": "плеер, который открывает всё",
      "extra": [
-      "vlc-plugins-all"
+      "vlc-plugins-all",
+      "vlc-gui-qt"
      ]
     },
     {
@@ -35,12 +37,6 @@
       "unzip",
       "zip"
      ]
-    },
-    {
-     "pkg": "ttf-ms-fonts",
-     "title": "Шрифты Microsoft",
-     "desc": "Times New Roman, Arial и др. для документов",
-     "aur": true
     },
     {
      "pkg": "hunspell-ru",
@@ -183,6 +179,12 @@
      "pkg": "onlyoffice-bin",
      "title": "ONLYOFFICE",
      "desc": "офис с лучшей совместимостью с MS Office",
+     "aur": true
+    },
+    {
+     "pkg": "ttf-ms-fonts",
+     "title": "Шрифты Microsoft",
+     "desc": "Times New Roman, Arial и др. для документов",
      "aur": true
     },
     {

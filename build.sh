@@ -15,7 +15,7 @@ cd "$(dirname "$(readlink -f "$0")")"
 TOP=$PWD; WORK=$TOP/work; OUT=$TOP/out; REPO=$TOP/repo
 AUR=1; REGEN=0; REFRESH=0
 # пакеты AUR в образе; их зависимости из AUR (если есть) находятся и собираются автоматически
-AUR_PKGS=(calamares reflector-simple paru-bin octopi-git qt-sudo alpm_octopi_utils-git)
+AUR_PKGS=(calamares reflector-simple paru octopi-git qt-sudo alpm_octopi_utils-git darkly)
 for a in "$@"; do case $a in
   --no-aur) AUR=0;; --regen) REGEN=1;; --refresh-aur) REFRESH=1;;
   -h|--help) sed -n '2,10p' "$0"; exit 0;;
@@ -167,7 +167,7 @@ for need in talos-os-branding; do
   grep -qx "$need" "$P/airootfs/usr/share/talos/online-packages.txt" || { echo "ОШИБКА: $need выпал из списка онлайн-установки"; exit 1; }
   ls "$P"/airootfs/opt/talos-repo/"$need"-*.pkg.tar.zst >/dev/null 2>&1 || { echo "ОШИБКА: нет пакета $need в /opt/talos-repo"; exit 1; }
 done
-(( AUR )) && { grep -qx paru-bin "$P/airootfs/usr/share/talos/online-packages.txt" || { echo "ОШИБКА: paru-bin выпал из списка онлайн-установки"; exit 1; }; }
+(( AUR )) && { grep -qx paru "$P/airootfs/usr/share/talos/online-packages.txt" || { echo "ОШИБКА: paru выпал из списка онлайн-установки"; exit 1; }; }
 
 # live-пользователь (пароль пустой, вход — автоматически)
 echo 'liveuser:x:1000:1000:Endministrator:/home/liveuser:/usr/bin/zsh' >> "$P/airootfs/etc/passwd"
@@ -180,7 +180,7 @@ sed -i -E \
   -e 's|^iso_label=.*|iso_label="TALOS_$(date +%Y%m)"|' \
   -e 's|^iso_publisher=.*|iso_publisher="Talos OS (fan project) <https://archlinux.org>"|' \
   -e 's|^iso_application=.*|iso_application="Talos OS Live/Install Medium"|' \
-  -e 's|^iso_version=.*|iso_version="0.3.7"|' \
+  -e 's|^iso_version=.*|iso_version="0.3.8"|' \
   "$P/profiledef.sh"
 perms='  ["/etc/sudoers.d"]="0:0:750"\n  ["/etc/sudoers.d/talos-live"]="0:0:440"'
 (( AUR )) && perms+='\n  ["/etc/skel/Desktop/install-talos-os.desktop"]="0:0:755"'

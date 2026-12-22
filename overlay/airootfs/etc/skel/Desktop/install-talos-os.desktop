@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Install Talos OS
-Comment=Install Talos OS to disk
+Name=Install TalosOS
+Comment=Install TalosOS to disk
 Exec=talos-install-launcher
 Icon=calamares
 Terminal=false

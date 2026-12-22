@@ -19,4 +19,4 @@ Theme=talos
 
 [KDE]
 LookAndFeelPackage=org.talos.perlica.desktop
-widgetStyle=Breeze
+widgetStyle=darkly

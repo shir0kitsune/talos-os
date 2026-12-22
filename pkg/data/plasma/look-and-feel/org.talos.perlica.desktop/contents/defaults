@@ -12,7 +12,7 @@ toolBarFont=IBM Plex Sans,10,-1,5,50,0,0,0,0,0
 activeFont=Oswald,11,-1,5,57,0,0,0,0,0
 
 [kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=darkly
 
 [kdeglobals][Icons]
 Theme=Talos-Perlica

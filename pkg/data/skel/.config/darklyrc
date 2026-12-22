@@ -1,0 +1,11 @@
+[Common]
+ButtonHeight=4
+CornerRadius=4
+FancyMargins=false
+ShadowSize=ShadowMedium
+SunkenEffect=true
+
+[Style]
+FullOutline=true
+RoundedRubberBandFrame=false
+TabBarAltStyle=true

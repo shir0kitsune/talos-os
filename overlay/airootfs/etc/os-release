@@ -1,5 +1,7 @@
-NAME="Talos OS"
-PRETTY_NAME="Talos OS (Arch Linux)"
+NAME="TalosOS"
+PRETTY_NAME="TalosOS"
+VERSION="0.3.8"
+VERSION_ID="0.3.8 \"Perlica\""
 ID=talos
 ID_LIKE=arch
 BUILD_ID=rolling

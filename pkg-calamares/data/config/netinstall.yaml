@@ -13,8 +13,6 @@
       description: "VLC — плеер, который открывает всё"
     - name: 7zip
       description: "7-Zip — 7z/zip/rar в Ark и терминале"
-    - name: ttf-ms-fonts
-      description: "Шрифты Microsoft — Times New Roman, Arial и др. для документов  [AUR]"
     - name: hunspell-ru
       description: "Орфография RU/EN — проверка правописания в офисе и браузере"
     - name: flatpak
@@ -73,6 +71,8 @@
       description: "LibreOffice — документы, таблицы, презентации"
     - name: onlyoffice-bin
       description: "ONLYOFFICE — офис с лучшей совместимостью с MS Office  [AUR]"
+    - name: ttf-ms-fonts
+      description: "Шрифты Microsoft — Times New Roman, Arial и др. для документов  [AUR]"
     - name: obsidian
       description: "Obsidian — заметки в Markdown"
     - name: calibre

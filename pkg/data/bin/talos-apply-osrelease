@@ -2,10 +2,10 @@
 # Пишет брендированный /etc/os-release (повторно вызывается pacman-хуком при обновлении filesystem)
 rm -f /etc/os-release
 cat > /etc/os-release <<'OSR'
-NAME="Talos OS"
-PRETTY_NAME="Talos OS (Arch Linux)"
-VERSION="0.3.7"
-VERSION_ID="0.3.7 (Perlica)"
+NAME="TalosOS"
+PRETTY_NAME="TalosOS"
+VERSION="0.3.8"
+VERSION_ID="0.3.8 \"Perlica\""
 ID=talos
 ID_LIKE=arch
 BUILD_ID=rolling
